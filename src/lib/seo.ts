@@ -3,7 +3,7 @@
 export const SITE = {
   url: "https://www.aiveth.com",
   name: "Aiveth",
-  defaultOgImage: "/og-aiveth-v2.png",
+  defaultOgImage: "/og-aiveth-v3.png",
 };
 
 export interface PageSEO {
@@ -14,7 +14,7 @@ export interface PageSEO {
 }
 
 export const SEO_HOME: PageSEO = {
-  title: "Aiveth · Action-aware identity — know who's acting, not just who signed in",
+  title: "Aiveth · Action-aware identity. Know who's acting, not just who signed in.",
   description:
     "Action-aware identity for your apps and your people: passkeys, two-step, single sign-on, roles, AI agent access and DPDP consent today — and Action Trust, in early access, to check every risky action after sign-in.",
   keywords: "authentication, sign-in, single sign-on, SSO, SCIM, passkeys, OIDC, DPDP consent, identity, access control, India",

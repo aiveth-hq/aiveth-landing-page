@@ -17,9 +17,9 @@ export default function Hero() {
           <span style={{ fontFamily: mono, fontSize: 12, letterSpacing: ".08em", color: t.text, whiteSpace: "nowrap" }}>ACTION-AWARE IDENTITY</span>
           <span style={{ padding: "3px 10px", borderRadius: 999, background: t.btnBg, color: t.btnText, fontSize: 12.5, fontWeight: 500, whiteSpace: "nowrap" }}><span className="av-hide-sm">Action Trust · </span>early access →</span>
         </Link>
-        <h1 style={{ margin: "28px auto 0", maxWidth: 980, fontSize: "clamp(40px, 6.6vw, 92px)", lineHeight: 1, fontWeight: 500, letterSpacing: "-0.045em" }}>
-          Know who’s acting —{" "}
-          <span style={{ display: "block", backgroundImage: t.grad, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", paddingBottom: "0.06em" }}>not just who signed in.</span>
+        <h1 style={{ margin: "28px auto 0", maxWidth: 980, fontSize: "clamp(40px, 6.6vw, 92px)", lineHeight: 1, fontWeight: 500, letterSpacing: "-0.045em", textWrap: "balance" }}>
+          Know who’s acting.{" "}
+          <span style={{ display: "block", backgroundImage: t.grad, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", paddingBottom: "0.06em" }}>Not just who signed in.</span>
         </h1>
         <p style={{ margin: "26px auto 0", maxWidth: 640, fontSize: "clamp(17px, 1.4vw, 19px)", lineHeight: 1.55, color: t.text2 }}>
           Passkeys, two-step, single sign-on, roles, sign-in for AI agents and DPDP consent today — and Action Trust, in early access, to check every risky action after sign-in. One service, with production data in India.

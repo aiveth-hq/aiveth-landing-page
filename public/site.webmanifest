@@ -1,7 +1,7 @@
 {
   "name": "Aiveth",
   "short_name": "Aiveth",
-  "description": "Action-aware identity. Know who's acting — not just who signed in.",
+  "description": "Action-aware identity. Know who's acting. Not just who signed in.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#FAFAF9",

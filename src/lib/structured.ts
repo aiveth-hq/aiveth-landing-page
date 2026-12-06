@@ -5,7 +5,7 @@ export const orgJsonLd = {
   "@type": "Organization",
   name: "Aiveth Labs Private Limited",
   url: SITE.url,
-  brand: { "@type": "Brand", name: "Aiveth", slogan: "Know who's acting — not just who signed in." },
+  brand: { "@type": "Brand", name: "Aiveth", slogan: "Know who's acting. Not just who signed in." },
 };
 
 export const softwareJsonLd = {
