@@ -5,8 +5,9 @@ import { CONSOLE, DOCS, SIGN_UP } from "@/lib/links";
 import Logo from "./Logo";
 import { t } from "./theme";
 
-const LINKS = [
+const LINKS: { label: string; to: string; isNew?: boolean }[] = [
   { label: "Product", to: "/#product" },
+  { label: "Action Trust", to: "/action-trust", isNew: true },
   { label: "AI agents", to: "/ai-agents" },
   { label: "Developers", to: "/developers" },
   { label: "Integrations", to: "/integrations" },
@@ -15,7 +16,7 @@ const LINKS = [
   { label: "Docs", to: DOCS },
 ];
 
-const LAYOUT_CSS = ".av-nav-narrow{display:none}@media (max-width:959px){.av-nav-wide{display:none!important}.av-nav-narrow{display:flex}}";
+const LAYOUT_CSS = ".av-nav-narrow{display:none}@media (max-width:1099px){.av-nav-wide{display:none!important}.av-nav-narrow{display:flex}}";
 
 function ThemeButton({ dark, toggle }: { dark: boolean; toggle: () => void }) {
   return (
@@ -33,9 +34,10 @@ function ThemeButton({ dark, toggle }: { dark: boolean; toggle: () => void }) {
 
 function NavLink({ l, active, block }: { l: (typeof LINKS)[number]; active: boolean; block?: boolean }) {
   const style = { padding: block ? "12px" : "8px 12px", borderRadius: block ? 12 : 999, fontSize: block ? 16 : 14, color: active ? t.text : t.text2, background: active ? t.surface2 : "transparent", fontWeight: active ? 600 : 500 };
+  const dot = l.isNew ? <span aria-label="new" style={{ display: "inline-block", width: 6, height: 6, borderRadius: 999, background: t.brand, marginLeft: 6, verticalAlign: "middle" }} /> : null;
   return l.to.startsWith("http")
     ? <a href={l.to} style={style}>{l.label}</a>
-    : <Link to={l.to} aria-current={active ? "page" : undefined} style={style}>{l.label}</Link>;
+    : <Link to={l.to} aria-current={active ? "page" : undefined} style={style}>{l.label}{dot}</Link>;
 }
 
 export default function Nav() {

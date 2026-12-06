@@ -32,6 +32,9 @@ export interface Scenario {
   reasons: string[];
   /** Typing speed at the moment of the action, against the person's own band (see the chart). */
   now: "inside" | "jump" | "drop" | "slow";
+  /** How alike this session's rhythm is to hers (an illustration), and what the strip shows. */
+  rhythmMatch: number;
+  rhythmNote: string;
 }
 
 export const SCENARIOS: Scenario[] = [
@@ -42,6 +45,8 @@ export const SCENARIOS: Scenario[] = [
     decision: "Allow",
     reasons: ["Typing within her own band", "Known device, usual city", "Payee check matched her name"],
     now: "inside",
+    rhythmMatch: 94,
+    rhythmNote: "Her own rhythm: a little quicker than her usual, the same shape.",
   },
   {
     key: "stolen", label: "Stolen password",
@@ -50,6 +55,8 @@ export const SCENARIOS: Scenario[] = [
     decision: "Verify again",
     reasons: ["Typing far outside her band", "New device, new SIM", "Asks for her passkey — an OTP is not enough"],
     now: "drop",
+    rhythmMatch: 41,
+    rhythmNote: "Uneven holds and long, irregular gaps — someone unfamiliar with her own details.",
   },
   {
     key: "coached", label: "Coached on a call",
@@ -58,6 +65,8 @@ export const SCENARIOS: Scenario[] = [
     decision: "Hold",
     reasons: ["Long pauses, account number pasted", "A live call during the action", "First transfer to a payee made minutes ago"],
     now: "slow",
+    rhythmMatch: 63,
+    rhythmNote: "Her hands, but two long pauses — and an account number pasted, not typed.",
   },
   {
     key: "bot", label: "A bot",
@@ -66,6 +75,8 @@ export const SCENARIOS: Scenario[] = [
     decision: "Deny",
     reasons: ["Inhumanly even input", "Replayed on a device without her key", "No one approved this action"],
     now: "jump",
+    rhythmMatch: 12,
+    rhythmNote: "Every key held and spaced exactly alike — no person types like a metronome.",
   },
 ];
 
