@@ -27,7 +27,7 @@ export default function Footer() {
           <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 600, fontSize: 18, letterSpacing: "-0.02em" }}>
             <Logo size={24} /> Aiveth
           </div>
-          <div style={{ marginTop: 10, fontSize: 14, color: t.text2 }}>Sign-in and access control for your organization.</div>
+          <div style={{ marginTop: 10, fontSize: 14, color: t.text2 }}>Action-aware identity.<br />Know who’s acting — not just who signed in.</div>
           <div style={{ marginTop: 16, fontFamily: mono, fontSize: 12, color: t.text3 }}>MADE IN INDIA</div>
         </div>
         {COLS.map((c) => (

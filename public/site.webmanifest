@@ -1,7 +1,7 @@
 {
   "name": "Aiveth",
   "short_name": "Aiveth",
-  "description": "Sign-in and access control for your organization.",
+  "description": "Action-aware identity. Know who's acting — not just who signed in.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#FAFAF9",

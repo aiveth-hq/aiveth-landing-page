@@ -1,6 +1,6 @@
 # Aiveth
 
-> Aiveth is sign-in and access control for organizations: passkeys, two-step sign-in, single sign-on (OIDC and SAML), SCIM user sync, roles and fine-grained permissions, sign-in for AI agents, and India's DPDP consent — one service for an organization's apps and people. Production data is stored and processed in India. Made by Aiveth Labs Private Limited.
+> Aiveth is action-aware identity — "know who's acting, not just who signed in." Sign-in and access control for organizations: passkeys, two-step sign-in, single sign-on (OIDC and SAML), SCIM user sync, roles and fine-grained permissions, sign-in for AI agents, and India's DPDP consent — one service for an organization's apps and people. Production data is stored and processed in India. Action Trust (in early access) adds a check before every risky action after sign-in. Made by Aiveth Labs Private Limited.
 
 ## Product
 
