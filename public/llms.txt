@@ -1,0 +1,27 @@
+# Aiveth
+
+> Aiveth is sign-in and access control for organizations: passkeys, two-step sign-in, single sign-on (OIDC and SAML), SCIM user sync, roles and fine-grained permissions, sign-in for AI agents, and India's DPDP consent — one service for an organization's apps and people. Production data is stored and processed in India. Made by Aiveth Labs Private Limited.
+
+## Product
+
+- [Home](https://www.aiveth.com/): what Aiveth does, and why sign-in matters now
+- [Security and compliance](https://www.aiveth.com/security): how Aiveth protects sign-in, DPDP Act and CERT-In
+- [DPDP Act](https://www.aiveth.com/dpdp): consent, people's rights, children, erasure and breach notices
+- [AI agents](https://www.aiveth.com/ai-agents): short-lived tokens, limits, a person's approval, an MCP server
+- [Integrations](https://www.aiveth.com/integrations): identity providers, security tools and SDKs
+- [Pricing](https://www.aiveth.com/pricing): a free plan; paid plans through sales
+
+## Developers
+
+- [Documentation](https://docs.aiveth.com): quickstart, guides and API reference
+- [Quickstart](https://docs.aiveth.com/quickstart)
+- [API reference](https://docs.aiveth.com/api-reference/introduction)
+- [SDKs](https://docs.aiveth.com/sdks/overview): Node.js, Python, React, Next.js and a command-line tool
+- [Changelog](https://docs.aiveth.com/changelog)
+
+## Company
+
+- [About](https://www.aiveth.com/about)
+- [Contact](https://www.aiveth.com/contact)
+- [Privacy policy](https://www.aiveth.com/privacy)
+- [Terms of service](https://www.aiveth.com/terms)

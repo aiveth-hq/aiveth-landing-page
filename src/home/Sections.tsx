@@ -1,7 +1,8 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { DOCS, SIGN_UP, salesPage } from "@/lib/links";
 import { mono, t } from "@/site/theme";
 import { Button, Check, Heading, Icon, wrap } from "@/site/ui";
+import DevCode from "./DevCode";
 
 const GRID_CSS = ".av-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}" +
   ".av-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}" +
@@ -61,33 +62,44 @@ export function Features() {
   );
 }
 
-const CODE: [string, string][] = [
-  ["issuer", "https://accounts.aiveth.com"],
-  ["discovery", "/.well-known/openid-configuration"],
-  ["client_id", "your app's client ID"],
-  ["redirect_uri", "https://yourapp.com/callback"],
-  ["scope", "openid email profile"],
-  ["code_challenge_method", "S256  (PKCE)"],
-];
 
-const USES: [string, string, string][] = [
-  ["For teams building a product", "Sign-in for your customers' users, a workspace for each of your customers with its own members and roles, and single sign-on and user sync for the enterprises that ask for it.", "B2B and consumer apps"],
-  ["For your own people", "One sign-in for your staff's apps, roles from your directory, and the activity log your auditors want.", "Workforce sign-in"],
-  ["For AI agents", "Let agents act for a person with short-lived tokens, limits you set, and a person's yes before anything that matters.", "Agents and MCP servers"],
+/** Short names for the tabs (the full ones head each panel). */
+const TAB_LABELS = ["Product teams", "Your own people", "AI agents"];
+
+const USES: [string, string, string, string[]][] = [
+  ["For teams building a product", "Sign-in for your customers' users, a workspace for each of your customers with its own members and roles, and single sign-on and user sync for the enterprises that ask for it.", "B2B and consumer apps",
+    ["Sign-in on your own page, or Aiveth's in your look", "A workspace per customer, with its own roles", "Single sign-on and SCIM for your enterprise customers", "API keys your users make for your API"]],
+  ["For your own people", "One sign-in for your staff's apps, roles from your directory, and the activity log your auditors want.", "Workforce sign-in",
+    ["Single sign-on with Okta, Microsoft Entra ID or Google Workspace", "Roles from your directory groups", "Access requests and access reviews", "An activity log kept one year, with a CERT-In export"]],
+  ["For AI agents", "Let agents act for a person with short-lived tokens, limits you set, and a person's yes before anything that matters.", "Agents and MCP servers",
+    ["Ten-minute tokens that say who the agent acts for", "Hours, rate limits and permissions per agent", "A person's approval before an action that matters", "An MCP server your coding agent can set Aiveth up with"]],
 ];
 
 export function UseCases() {
+  const [i, setI] = useState(0);
+  const [title, text, tag, points] = USES[i];
   return (
     <Section alt>
-      <Heading center eyebrow="Who it's for" title="One sign-in, three kinds of user." />
-      <div className="av-grid3" style={{ marginTop: 40 }}>
-        {USES.map(([title, text, tag]) => (
-          <div key={title} className="av-card" style={{ borderRadius: 20, border: `1px solid ${t.border}`, background: t.bg, padding: 24 }}>
-            <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".1em", color: t.brand, textTransform: "uppercase" }}>{tag}</div>
-            <h3 style={{ margin: "10px 0 0", fontSize: 19, fontWeight: 600, letterSpacing: "-0.015em" }}>{title}</h3>
-            <p style={{ margin: "8px 0 0", fontSize: 15, color: t.text2 }}>{text}</p>
-          </div>
+      <Heading center eyebrow="Who it's for" title={<>One sign-in. <span style={{ color: t.text3 }}>Three kinds of user.</span></>} />
+      <div role="tablist" aria-label="Who it's for" style={{ display: "flex", width: "fit-content", maxWidth: "100%", overflowX: "auto", gap: 2, padding: 4, margin: "32px auto 0", borderRadius: 999, background: t.surface2 }}>
+        {USES.map(([, , tag], n) => (
+          <button key={tag} type="button" role="tab" aria-selected={n === i} onClick={() => setI(n)}
+            style={{ border: 0, borderRadius: 999, height: 38, padding: "0 16px", fontSize: 14, fontWeight: 500, whiteSpace: "nowrap", background: n === i ? t.surface : "transparent", color: n === i ? t.text : t.text2, boxShadow: n === i ? t.softShadow : "none" }}>
+            {TAB_LABELS[n]}
+          </button>
         ))}
+      </div>
+      <div key={tag} role="tabpanel" className="av-split gc-row-in" style={{ marginTop: 32, borderRadius: 24, border: `1px solid ${t.border}`, background: t.bg, padding: "clamp(22px, 3vw, 40px)" }}>
+        <div>
+          <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".1em", color: t.brand, textTransform: "uppercase" }}>{tag}</div>
+          <h3 style={{ margin: "10px 0 0", fontSize: "clamp(24px, 2.4vw, 34px)", fontWeight: 500, letterSpacing: "-0.03em", lineHeight: 1.12 }}>{title}</h3>
+          <p style={{ margin: "12px 0 0", fontSize: 16, color: t.text2 }}>{text}</p>
+        </div>
+        <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gap: 10 }}>
+          {points.map((x) => (
+            <li key={x} style={{ display: "flex", gap: 10, padding: "12px 14px", borderRadius: 14, background: t.surface, border: `1px solid ${t.border}`, fontSize: 15 }}><Check />{x}</li>
+          ))}
+        </ul>
       </div>
     </Section>
   );
@@ -109,16 +121,7 @@ export function Developers() {
             <Button href={`${DOCS}/api-reference/introduction`} kind="quiet">API reference</Button>
           </div>
         </div>
-        <div style={{ borderRadius: 20, background: t.code, color: t.codeText, padding: "22px 24px", fontFamily: mono, fontSize: 13.5, lineHeight: 1.9, boxShadow: t.cardShadow, overflowX: "auto" }}>
-          <div style={{ color: t.codeDim, marginBottom: 8 }}># Your app's OpenID Connect settings</div>
-          {CODE.map(([k, v]) => (
-            <div key={k} style={{ whiteSpace: "nowrap" }}>
-              <span style={{ color: t.codeKey }}>{k}</span>
-              <span style={{ color: t.codeDim }}>: </span>
-              {v}
-            </div>
-          ))}
-        </div>
+        <DevCode />
       </div>
     </Section>
   );
@@ -135,7 +138,8 @@ export function Compliance() {
   ];
   return (
     <Section id="compliance">
-      <Heading eyebrow="Privacy and compliance" title="Built for India's DPDP Act from the first line." lead="The Digital Personal Data Protection Act 2023 and its Rules ask a lot of every sign-in. Aiveth does that work, so your apps don't have to — and production data stays in India." />
+      <Heading eyebrow="Privacy and compliance" title={<>Built for India's DPDP Act. <span style={{ color: t.text3 }}>From the first line.</span></>} lead="The Digital Personal Data Protection Act 2023 and its Rules ask a lot of every sign-in. Aiveth does that work, so your apps don't have to — and production data stays in India." />
+      <DpdpTrack />
       <div className="av-grid3" style={{ marginTop: 40 }}>
         {items.map(([title, text]) => (
           <div key={title} style={{ borderTop: `2px solid ${t.brand}`, paddingTop: 16 }}>
@@ -146,6 +150,34 @@ export function Compliance() {
       </div>
       <div style={{ marginTop: 32 }}><Button href="/security" kind="quiet">Security and compliance</Button></div>
     </Section>
+  );
+}
+
+/** The DPDP Rules' dates as a step track (design system §5): notified, today, the main duties. */
+const STEPS: [string, string, string, boolean][] = [
+  ["14 Nov 2025", "Rules notified", "The Data Protection Board is set up.", true],
+  ["Today", "Get ready", "Consent, notices, rights and breach steps take time to put in place.", true],
+  ["13 May 2027", "The main duties apply", "Notice and consent, security safeguards, breach notices, people's rights.", false],
+];
+
+export function DpdpTrack() {
+  return (
+    <div style={{ marginTop: 36, borderRadius: 24, border: `1px solid ${t.border}`, background: t.surface, padding: "clamp(20px, 3vw, 32px)" }}>
+      <ol style={{ listStyle: "none", padding: 0, margin: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 20 }}>
+        {STEPS.map(([when, title, text, done], n) => (
+          <li key={title} style={{ position: "relative" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <span style={{ width: 14, height: 14, borderRadius: 999, flex: "none", background: done ? t.brand : t.surface, border: `2px solid ${done ? t.brand : t.track}`, boxShadow: n === 1 ? `0 0 0 6px ${t.brandSoft}` : "none" }} />
+              <span style={{ flex: 1, height: 2, background: n < STEPS.length - 1 ? (done ? t.brand : t.track) : "transparent", borderRadius: 2 }} />
+            </div>
+            <div style={{ marginTop: 14, fontFamily: mono, fontSize: 12, letterSpacing: ".06em", color: n === 1 ? t.brand : t.text3 }}>{when.toUpperCase()}</div>
+            <div style={{ marginTop: 4, fontWeight: 600 }}>{title}</div>
+            <div style={{ marginTop: 4, fontSize: 14.5, color: t.text2 }}>{text}</div>
+          </li>
+        ))}
+      </ol>
+      <div style={{ marginTop: 18, fontFamily: mono, fontSize: 10.5, letterSpacing: ".06em", color: t.text3 }}>SOURCE · PRESS INFORMATION BUREAU, DPDP RULES 2025</div>
+    </div>
   );
 }
 
@@ -176,12 +208,18 @@ export function Enterprise() {
 export function FinalCta() {
   return (
     <section style={{ borderBottom: `1px solid ${t.border}` }}>
-      <div style={{ ...wrap, paddingTop: "clamp(56px, 7vw, 96px)", paddingBottom: "clamp(56px, 7vw, 96px)", textAlign: "center" }}>
-        <h2 style={{ margin: 0, fontSize: "clamp(32px, 4vw, 56px)", lineHeight: 1.06, fontWeight: 500, letterSpacing: "-0.04em" }}>Start free. Grow when you need to.</h2>
-        <p style={{ margin: "16px auto 0", maxWidth: 560, fontSize: 18, color: t.text2 }}>The Free plan has sign-in, passkeys, two-step, attack protection, the activity log and consent. Talk to us when you need more.</p>
-        <div style={{ marginTop: 28, display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-          <Button href={SIGN_UP} big>Start free</Button>
-          <Button href={salesPage()} kind="quiet" big>Talk to sales</Button>
+      <div style={{ ...wrap, paddingTop: "clamp(48px, 6vw, 96px)", paddingBottom: "clamp(48px, 6vw, 96px)" }}>
+        <div style={{ position: "relative", overflow: "hidden", borderRadius: 28, background: t.stage, border: `1px solid ${t.border}`, boxShadow: t.stageShadow, padding: "clamp(40px, 6vw, 88px) clamp(20px, 4vw, 48px)", textAlign: "center" }}>
+          <div aria-hidden="true" className="av-glow" style={{ position: "absolute", width: 520, height: 520, left: "-6%", top: "-40%", background: t.meshA, animation: "av-drift-a 18s ease-in-out infinite alternate" }} />
+          <div aria-hidden="true" className="av-glow" style={{ position: "absolute", width: 480, height: 480, right: "-4%", bottom: "-45%", background: t.meshB, animation: "av-drift-b 16s ease-in-out infinite alternate" }} />
+          <h2 style={{ position: "relative", margin: 0, fontSize: "clamp(32px, 4.4vw, 60px)", lineHeight: 1.04, fontWeight: 500, letterSpacing: "-0.04em" }}>
+            Start free. <span style={{ color: t.text3 }}>Grow when you need to.</span>
+          </h2>
+          <p style={{ position: "relative", margin: "16px auto 0", maxWidth: 580, fontSize: 18, color: t.text2 }}>The Free plan has sign-in, passkeys, two-step, attack protection, the activity log and consent. Talk to us when you need more.</p>
+          <div style={{ position: "relative", marginTop: 30, display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+            <Button href={SIGN_UP} big>Start free</Button>
+            <Button href={salesPage()} kind="quiet" big>Talk to sales</Button>
+          </div>
         </div>
       </div>
     </section>

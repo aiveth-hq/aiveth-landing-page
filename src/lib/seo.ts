@@ -1,5 +1,7 @@
+/** THE site address — every canonical, social preview, sitemap and robots line is built from it.
+ *  `www` is where the site lives (the bare domain redirects here), so nothing points at a redirect. */
 export const SITE = {
-  url: "https://aiveth.com",
+  url: "https://www.aiveth.com",
   name: "Aiveth",
   defaultOgImage: "/og-aiveth.png",
 };
@@ -41,3 +43,5 @@ export const SEO_CONTACT_SALES: PageSEO = { title: "Talk to sales · Aiveth", de
 export const SEO_CONTACT: PageSEO = { title: "Contact · Aiveth", description: "Talk to sales, report a security problem, or ask about privacy." };
 export const SEO_DPA: PageSEO = { title: "Data processing agreement · Aiveth", description: "How Aiveth Labs processes personal data for organizations that use Aiveth." };
 export const SEO_SUBPROCESSORS: PageSEO = { title: "Sub-processors · Aiveth", description: "The service providers that help us run Aiveth." };
+export const SEO_DPDP: PageSEO = { title: "DPDP Act compliance for sign-in · Aiveth", description: "India's Digital Personal Data Protection Act and Rules, built into sign-in: consent, people's rights, children's consent, erasure and breach notices — with the dates that matter." };
+export const SEO_AI_AGENTS: PageSEO = { title: "Sign-in for AI agents · Aiveth", description: "Short-lived tokens that say who an AI agent acts for, limits you set, a person's approval before an action that matters, and an MCP server for your coding agent." };

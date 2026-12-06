@@ -6,8 +6,8 @@ import { mono, t } from "./theme";
 interface FooterLink { label: string; href: string }
 
 const COLS: { title: string; links: FooterLink[] }[] = [
-  { title: "PRODUCT", links: [{ label: "Features", href: "/#product" }, { label: "Integrations", href: "/integrations" }, { label: "Pricing", href: "/pricing" }, { label: "Security", href: "/security" }, { label: "Start free", href: SIGN_UP }, { label: "Sign in", href: CONSOLE }] },
-  { title: "DEVELOPERS", links: [{ label: "Developers", href: "/developers" }, { label: "Documentation", href: DOCS }, { label: "Quickstart", href: `${DOCS}/quickstart` }, { label: "API reference", href: `${DOCS}/api-reference/introduction` }, { label: "SDKs", href: `${DOCS}/sdks/overview` }] },
+  { title: "PRODUCT", links: [{ label: "Features", href: "/#product" }, { label: "Why now", href: "/#why-now" }, { label: "AI agents", href: "/ai-agents" }, { label: "DPDP Act", href: "/dpdp" }, { label: "Integrations", href: "/integrations" }, { label: "Pricing", href: "/pricing" }, { label: "Security", href: "/security" }, { label: "Start free", href: SIGN_UP }, { label: "Sign in", href: CONSOLE }] },
+  { title: "DEVELOPERS", links: [{ label: "Developers", href: "/developers" }, { label: "Documentation", href: DOCS }, { label: "Quickstart", href: `${DOCS}/quickstart` }, { label: "API reference", href: `${DOCS}/api-reference/introduction` }, { label: "SDKs", href: `${DOCS}/sdks/overview` }, { label: "Changelog", href: `${DOCS}/changelog` }] },
   { title: "COMPANY", links: [{ label: "About", href: "/about" }, { label: "Contact", href: "/contact" }] },
   { title: "LEGAL", links: [{ label: "Privacy policy", href: "/privacy" }, { label: "Terms of service", href: "/terms" }, { label: "Data processing (DPA)", href: "/dpa" }, { label: "Sub-processors", href: "/subprocessors" }] },
   { title: "CONTACT", links: [{ label: "Talk to sales", href: salesPage() }, { label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` }] },

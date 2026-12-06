@@ -7,9 +7,11 @@ interface Props {
   jsonLd?: object | object[];
   /** The same page in other countries (`hreflang`), e.g. `COUNTRY_ALTERNATES`. */
   alternates?: { hreflang: string; path: string }[];
+  /** A page that must not be in search results (the 404): `noindex`, and no canonical. */
+  noindex?: boolean;
 }
 
-export default function SEOHead({ seo, path, jsonLd, alternates = [] }: Props) {
+export default function SEOHead({ seo, path, jsonLd, alternates = [], noindex = false }: Props) {
   const url = `${SITE.url}${path}`;
   const ogImage = `${SITE.url}${seo.ogImage ?? SITE.defaultOgImage}`;
   const jsonLdArray = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
@@ -20,7 +22,7 @@ export default function SEOHead({ seo, path, jsonLd, alternates = [] }: Props) {
       <meta name="description" content={seo.description} />
       {seo.keywords && <meta name="keywords" content={seo.keywords} />}
 
-      <link rel="canonical" href={url} />
+      {!noindex && <link rel="canonical" href={url} />}
       {alternates.map((a) => (
         <link key={a.hreflang} rel="alternate" hrefLang={a.hreflang} href={`${SITE.url}${a.path}`} />
       ))}
@@ -42,7 +44,7 @@ export default function SEOHead({ seo, path, jsonLd, alternates = [] }: Props) {
       <meta name="twitter:image" content={ogImage} />
 
       {/* Crawl */}
-      <meta name="robots" content="index, follow, max-image-preview:large" />
+      <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
 
       {jsonLdArray.map((data, i) => (
         <script key={i} type="application/ld+json">

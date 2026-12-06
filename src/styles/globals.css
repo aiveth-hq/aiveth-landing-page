@@ -236,22 +236,6 @@ main {
     opacity: 0;
   }
 }
-/* Sections fade up as they enter (src/site/useReveal.ts adds the classes). */
-/* Hidden at once (no transition), so a section never visibly fades OUT. */
-.gc-reveal {
-  opacity: 0;
-  transform: translateY(28px);
-}
-.gc-reveal.gc-in {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 0.9s var(--gc-ease),
-    transform 1s var(--gc-ease);
-}
-.gc-reveal.gc-reveal-now.gc-in {
-  transition-delay: 0.05s;
-}
 /* Buttons and links: colour changes glide, a press gives a little. */
 :where(a, button, input, select, textarea) {
   transition:
@@ -383,9 +367,5 @@ main {
   }
   html {
     scroll-behavior: auto;
-  }
-  .gc-reveal {
-    opacity: 1;
-    transform: none;
   }
 }

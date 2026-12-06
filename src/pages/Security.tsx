@@ -1,5 +1,6 @@
 import SEOHead from "@/components/SEOHead";
 import { DOCS, SECURITY_EMAIL } from "@/lib/links";
+import { DPDP } from "@/lib/dpdp";
 import { SEO_SECURITY } from "@/lib/seo";
 import SiteLayout from "@/site/SiteLayout";
 import { mono, t } from "@/site/theme";
@@ -16,14 +17,6 @@ const BLOCKS: { title: string; points: string[] }[] = [
   { title: "Support access is yours to give", points: ["Aiveth support sees your console only when you turn support access on, only for the time you choose, and only read-only.", "Your Owners are emailed each time it is turned on or off."] },
 ];
 
-const DPDP: [string, string][] = [
-  ["Consent (section 6)", "Notices, purposes, a consent screen, signed receipts, withdrawal, and time-bound purposes."],
-  ["Consent Managers", "Accept consent from registered Consent Managers and alert them when it changes."],
-  ["Erasure (section 8(7))", "When a purpose ends, an erasure task goes to your app, with legal holds where the law needs one."],
-  ["Correction and nominees (sections 12 and 14)", "People ask for a correction or name a nominee from their own rights page."],
-  ["Children (Rule 10)", "Verifiable consent from a parent or guardian before a child's account is used."],
-  ["Breaches (Rule 7)", "A breach register, and the notices to the Board and to the people affected."],
-];
 
 export default function Security() {
   return (
@@ -56,6 +49,7 @@ export default function Security() {
               </div>
             ))}
           </div>
+          <div style={{ marginTop: 24 }}><Button href="/dpdp" kind="quiet">The DPDP Act and Aiveth</Button></div>
           <div style={{ marginTop: 40, borderRadius: 20, border: `1px solid ${t.border}`, background: t.bg, padding: 24 }}>
             <div style={{ fontFamily: mono, fontSize: 12, letterSpacing: ".1em", color: t.brand }}>ACTIVITY LOG AND CERT-IN</div>
             <p style={{ margin: "10px 0 0", fontSize: 15.5, color: t.text2 }}>

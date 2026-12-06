@@ -39,5 +39,8 @@ npx tsc --noEmit  # typecheck only
   first title tag it finds and the page renders blank.
 - `index.html` holds only the page title; SEOHead writes every meta/link per route
   (react-helmet-async appends, so a tag in index.html would be served twice).
-- A new page = a route in `src/App.tsx` + `scripts/prerender.mjs` ROUTES + `public/sitemap.xml`.
-- Sections fade in on scroll (`useReveal`); a crawler or no-JS visitor still gets everything.
+- A new page = a route in `src/App.tsx` + `scripts/prerender.mjs` ROUTES (the sitemap and robots.txt
+  are written from ROUTES at build; `SITE` in `src/lib/seo.ts` = `https://www.aiveth.com`, the build checks both agree).
+- 🎨 The look is the Gooclaim Design System (`/Users/kumarmayank/Gooclaom-ClaimOS/Gooclaim-Design-System/`):
+  ink pill buttons, one gradient phrase per screen, glass only on a stage, weight-500 headlines.
+  Nothing waits at opacity 0 for a scroll (no reveal-on-scroll); ambient motion stops for reduced motion.

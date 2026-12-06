@@ -8,6 +8,10 @@ const distDir = join(root, "dist");
 const templatePath = join(distDir, "index.html");
 
 const NOT_FOUND = "/__not-found";
+/** THE site address (`src/lib/seo.ts` holds the same one; the build checks they agree). */
+const SITE = "https://www.aiveth.com";
+/** THE list of pages: each is prerendered, and the sitemap is written from it — never a
+ *  second list. `lastmod` is left out on purpose: Google uses it only when it is accurate. */
 const ROUTES = [
   "/",
   "/pricing",
@@ -21,6 +25,8 @@ const ROUTES = [
   "/terms",
   "/dpa",
   "/subprocessors",
+  "/dpdp",
+  "/ai-agents",
   // Any unknown address renders the 404 page; written to dist/404.html, which
   // Vercel serves (with a 404 status) for every path it has no file for.
   NOT_FOUND,
@@ -82,6 +88,17 @@ async function main() {
     }
   }
 
+  const seo = readFileSync(join(root, "src", "lib", "seo.ts"), "utf-8");
+  if (!seo.includes(`url: "${SITE}"`)) {
+    console.error(`✗ src/lib/seo.ts and scripts/prerender.mjs name different site addresses.`);
+    process.exitCode = 1;
+  }
+  const pages = ROUTES.filter((r) => r !== NOT_FOUND);
+  const urls = pages.map((r) => `  <url><loc>${SITE}${r === "/" ? "/" : r}</loc></url>`).join("\n");
+  writeFileSync(join(distDir, "sitemap.xml"),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+  writeFileSync(join(distDir, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+  console.log(`✓ sitemap.xml (${pages.length} pages) and robots.txt from the one list`);
   console.log("\nDone.");
 }
 

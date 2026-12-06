@@ -7,7 +7,7 @@ import { Button, wrap } from "@/site/ui";
 export default function NotFound() {
   return (
     <SiteLayout>
-      <SEOHead seo={SEO_404} path="/404" />
+      <SEOHead seo={SEO_404} path="/404" noindex />
       <section>
         <div style={{ ...wrap, paddingTop: 120, paddingBottom: 140, textAlign: "center" }}>
           <h1 style={{ margin: 0, fontSize: 48, fontWeight: 500, letterSpacing: "-0.04em" }}>Page not found</h1>

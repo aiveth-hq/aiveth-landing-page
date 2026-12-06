@@ -12,9 +12,10 @@ import ContactSales from "./pages/ContactSales";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import { Dpa, Subprocessors } from "./pages/Dpa";
+import Dpdp from "./pages/Dpdp";
+import AiAgents from "./pages/AiAgents";
 import NotFound from "./pages/NotFound";
 import { ThemeProvider } from "./theme/ThemeProvider";
-import { useReveal } from "./site/useReveal";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -26,7 +27,6 @@ function ScrollToTop() {
     }
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [pathname, hash]);
-  useReveal(pathname);
   return null;
 }
 
@@ -47,6 +47,8 @@ function AppRoutes() {
         <Route path="/terms" element={<Terms />} />
         <Route path="/dpa" element={<Dpa />} />
         <Route path="/subprocessors" element={<Subprocessors />} />
+        <Route path="/dpdp" element={<Dpdp />} />
+        <Route path="/ai-agents" element={<AiAgents />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Analytics />

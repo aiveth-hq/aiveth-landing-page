@@ -3,6 +3,7 @@ import { SEO_HOME } from "@/lib/seo";
 import { orgJsonLd, softwareJsonLd } from "@/lib/structured";
 import SiteLayout from "@/site/SiteLayout";
 import Hero from "@/home/Hero";
+import Risks from "@/home/Risks";
 import { HomeFaq, WorksWith } from "@/home/Extras";
 import { Compliance, Developers, Enterprise, Features, FinalCta, GridStyle, UseCases } from "@/home/Sections";
 
@@ -13,6 +14,7 @@ export default function Home() {
       <GridStyle />
       <Hero />
       <WorksWith />
+      <Risks />
       <UseCases />
       <Features />
       <Developers />

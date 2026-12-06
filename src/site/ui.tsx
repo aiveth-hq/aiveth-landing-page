@@ -29,7 +29,7 @@ export function Button({ href, children, kind = "primary", big }: { href: string
     ...base,
     ...(big ? { minHeight: 56, padding: "0 28px", fontSize: 17 } : {}),
     ...(kind === "primary"
-      ? { background: t.btnBg, color: t.btnText }
+      ? { background: t.btnBg, color: t.btnText, ...(big ? { boxShadow: t.buttonShadow } : {}) }
       : { background: t.glass, color: t.text, border: `1px solid ${t.border}`, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)" }),
   };
   if (href.startsWith("/")) return <Link to={href} style={style} data-btn="">{children}</Link>;
