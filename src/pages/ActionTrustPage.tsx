@@ -6,6 +6,8 @@ import { mono, t } from "@/site/theme";
 import { Button, Check, Heading, wrap } from "@/site/ui";
 import { ActionTrustDemo, EARLY_ACCESS, SoonTag, Trajectory } from "@/home/ActionTrust";
 import { FRAUD_MAP, PILLARS, PROMISES, status } from "@/home/actionTrustFacts";
+import LayerStack from "@/home/LayerStack";
+import { HowItWorks, WhatYouGet } from "@/home/ActionTrustExplain";
 
 function Band({ children, alt }: { children: ReactNode; alt?: boolean }) {
   return (
@@ -77,11 +79,26 @@ export default function ActionTrustPage() {
       </Band>
 
       <Band alt>
+        <Heading eyebrow="How it works" title={<>One action, <span style={{ color: t.text3 }}>step by step.</span></>} lead="Asha changes the bank account her payouts go to. Here is everything that happens — most of it she never sees." />
+        <div style={{ marginTop: 32 }}><HowItWorks /></div>
+      </Band>
+
+      <Band>
+        <Heading eyebrow="The layers" title={<>Eight layers. <span style={{ color: t.text3 }}>One answer at the top.</span></>} lead="Move over a layer to see what it does, in plain words — or follow one action from the bottom to the top." />
+        <div style={{ marginTop: 36 }}><LayerStack /></div>
+      </Band>
+
+      <Band alt>
+        <Heading eyebrow="What you get" title={<>Not just a score. <span style={{ color: t.text3 }}>What happens next, handled.</span></>} />
+        <div style={{ marginTop: 32 }}><WhatYouGet /></div>
+      </Band>
+
+      <Band>
         <Heading eyebrow="Try it" title="Four people. One question each time." lead="Pick who is acting, and see what each pillar says and what Action Trust decides." />
         <div style={{ marginTop: 32 }}><ActionTrustDemo /></div>
       </Band>
 
-      <Band>
+      <Band alt>
         <Heading eyebrow="Built for India" title={<>India's frauds, <span style={{ color: t.text3 }}>and what gives each away.</span></>} />
         <div style={{ marginTop: 32, display: "grid", gap: 10 }}>
           {FRAUD_MAP.map(([fraud, how, tell]) => (
@@ -93,7 +110,7 @@ export default function ActionTrustPage() {
         </div>
       </Band>
 
-      <Band alt>
+      <Band>
         <Heading eyebrow="Our promises" title="Strong on fraud. Careful with people." />
         <div className="av-grid3" style={{ marginTop: 32, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 14 }}>
           {PROMISES.map(([title, text]) => (

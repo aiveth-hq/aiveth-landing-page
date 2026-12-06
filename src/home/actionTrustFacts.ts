@@ -96,3 +96,34 @@ export const PROMISES: [string, string][] = [
   ["A person stays in the loop", "Every hold can be reviewed by a human, with the reasons in words."],
   ["Data stays in India", "With DPDP consent first, deletion on request — and children are never profiled."],
 ];
+
+/** The eight layers, bottom (L0) to top (L7) — in plain words, no jargon. `status` is honest:
+ *  today = in Aiveth now · partly = some of it is · coming = still to build. */
+export const LAYERS: { code: string; name: string; simple: string; asha: string; status: "today" | "partly" | "coming" }[] = [
+  { code: "L0", name: "Notice", simple: "On the phone or laptop, it notices how someone types and moves — only the timing, never what they type.", asha: "Asha types her new account number. It notices the rhythm, not the digits.", status: "coming" },
+  { code: "L1", name: "Clues", simple: "It gathers clues about the moment: which device, which place, whether this account is new.", asha: "Same laptop as always, same city — but this account was added two minutes ago.", status: "partly" },
+  { code: "L2", name: "Compare", simple: "It compares this moment with how the person usually is — and spots bots, copying and nervous pauses.", asha: "Her typing is slower than her usual band, with long pauses.", status: "coming" },
+  { code: "L3", name: "Proof", simple: "When unsure, it asks for something only the real person has — a passkey, or a tap on their other phone.", asha: "Asha is asked to confirm with her passkey.", status: "partly" },
+  { code: "L4", name: "Decide", simple: "It weighs everything and gives one clear answer: go ahead, check again, wait, or stop.", asha: "Answer: wait — this change needs a second look.", status: "coming" },
+  { code: "L5", name: "Receipt", simple: "When it says go ahead, it gives a receipt for that one action that can't be faked or changed.", asha: "Her app keeps the receipt: who changed what, when, and why it was allowed.", status: "partly" },
+  { code: "L6", name: "A person", simple: "When it says wait, a real person calls on the registered number and decides.", asha: "A call to Asha's registered number: \"Did you just change your bank account?\"", status: "partly" },
+  { code: "L7", name: "Learn", simple: "Every outcome makes it smarter, and everything is kept as a record for auditors.", asha: "Asha said yes, it was her — next time it knows a little more about her.", status: "partly" },
+];
+
+/** How it works — one action, step by step (the plan's flow, in plain words). */
+export const FLOW: [string, string][] = [
+  ["Asha signs in", "As she always does — with Aiveth, or the sign-in her app already has."],
+  ["She opens a risky screen", "Change bank account. Quietly, the timing of her typing is noticed — never the digits."],
+  ["She taps Save", "Before saving, her app asks Aiveth one question: is this safe?"],
+  ["Five pillars weigh in", "Identity, behaviour, context, proof and intent — each says fits, doubt or doesn't fit."],
+  ["One answer comes back", "Go ahead, check again, wait, or stop — with the reasons in plain words."],
+  ["What happens next is handled", "A passkey to confirm, or a call-back and a person to decide. Every step is recorded."],
+];
+
+/** What Aiveth gives — grouped by who gets it (the plan's list, in short). */
+export const GIVES: { who: string; items: string[] }[] = [
+  { who: "Your app", items: ["One answer: go ahead, check again, wait or stop", "A risk score from 0 to 100, and how sure it is", "The reasons, in codes and in plain words", "The next step, ready to show", "A receipt for every allowed action"] },
+  { who: "Your customers", items: ["Nothing extra when all is normal", "A clear step when something looks wrong", "A calm message and a call when it waits", "Consent first, and the right to withdraw"] },
+  { who: "Your team", items: ["A list of risky actions and their rules", "Every check, live, with its reasons", "A queue for actions that wait", "A trial run: what would have happened, before switching on"] },
+  { who: "Your auditors", items: ["Receipts that can't be faked or changed", "Every decision in the activity log", "Consent records", "An explanation for every decision"] },
+];
