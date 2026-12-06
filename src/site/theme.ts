@@ -58,4 +58,10 @@ export const siteCss =
   `.av .av-card{transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s,border-color .25s}` +
   `@media (hover:hover) and (prefers-reduced-motion:no-preference){.av .av-card:hover{transform:translateY(-3px);border-color:${theme.t.brandLine}}}` +
   `.av a[data-btn]{transition:transform .2s cubic-bezier(.16,1,.3,1),opacity .2s}` +
-  `@media (hover:hover) and (prefers-reduced-motion:no-preference){.av a[data-btn]:hover{opacity:1;transform:translateY(-1px)}}`;
+  `@media (hover:hover) and (prefers-reduced-motion:no-preference){.av a[data-btn]:hover{opacity:1;transform:translateY(-1px)}}` +
+  // Segmented tabs and stage glows, on every page that has them (design system §5, §7).
+  `.av .av-tab{border:0;background:transparent;border-radius:999px;padding:0 16px;height:36px;font-size:14px;font-weight:500}` +
+  `@media (max-width:479px){.av .av-tab{padding:0 11px;font-size:13px}}` +
+  `@keyframes av-drift-a{from{transform:translate(0,0)}to{transform:translate(36px,24px)}}` +
+  `@keyframes av-drift-b{from{transform:translate(0,0)}to{transform:translate(-32px,-28px)}}` +
+  `@media (prefers-reduced-motion:reduce){.av .av-glow{animation:none!important}}`;

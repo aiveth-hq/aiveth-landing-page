@@ -4,6 +4,7 @@ import { orgJsonLd, softwareJsonLd } from "@/lib/structured";
 import SiteLayout from "@/site/SiteLayout";
 import Hero from "@/home/Hero";
 import Risks from "@/home/Risks";
+import ActionTrust from "@/home/ActionTrust";
 import { HomeFaq, WorksWith } from "@/home/Extras";
 import { Compliance, Developers, Enterprise, Features, FinalCta, GridStyle, UseCases } from "@/home/Sections";
 
@@ -15,6 +16,7 @@ export default function Home() {
       <Hero />
       <WorksWith />
       <Risks />
+      <ActionTrust />
       <UseCases />
       <Features />
       <Developers />

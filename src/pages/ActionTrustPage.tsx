@@ -1,0 +1,116 @@
+import type { ReactNode } from "react";
+import SEOHead from "@/components/SEOHead";
+import { SEO_ACTION_TRUST } from "@/lib/seo";
+import SiteLayout from "@/site/SiteLayout";
+import { mono, t } from "@/site/theme";
+import { Button, Check, Heading, wrap } from "@/site/ui";
+import { ActionTrustDemo, EARLY_ACCESS, SoonTag, Trajectory } from "@/home/ActionTrust";
+import { FRAUD_MAP, PILLARS, PROMISES, status } from "@/home/actionTrustFacts";
+
+function Band({ children, alt }: { children: ReactNode; alt?: boolean }) {
+  return (
+    <section style={{ borderBottom: `1px solid ${t.border}`, background: alt ? t.surface : undefined }}>
+      <div style={{ ...wrap, paddingTop: "clamp(48px, 6vw, 88px)", paddingBottom: "clamp(48px, 6vw, 88px)" }}>{children}</div>
+    </section>
+  );
+}
+
+/** Action Trust — in development. Every "today" line is a feature Aiveth has now; the rest is
+ *  marked as coming (plan: claude-task-plans/auth-product/Aiveth-Action-Trust-Plan.md). */
+export default function ActionTrustPage() {
+  return (
+    <SiteLayout>
+      <SEOHead seo={SEO_ACTION_TRUST} path="/action-trust" />
+      <Band>
+        <SoonTag />
+        <h1 style={{ margin: "18px 0 0", maxWidth: 900, fontSize: "clamp(36px, 5.2vw, 72px)", lineHeight: 1.02, fontWeight: 500, letterSpacing: "-0.045em" }}>
+          Credentials match.{" "}
+          <span style={{ backgroundImage: t.grad, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>Behaviour doesn't.</span>
+        </h1>
+        <p style={{ margin: "22px 0 0", maxWidth: 680, fontSize: "clamp(17px, 1.4vw, 19px)", color: t.text2 }}>
+          Most fraud in India doesn't break in — it signs in. A stolen password, a swapped SIM, or the real person coached on a call all pass the usual checks. Action Trust looks at the moment of the action itself, and asks two questions: is this the same person, and are they acting freely?
+        </p>
+        <div style={{ marginTop: 30, display: "flex", gap: 12, flexWrap: "wrap" }}>
+          <Button href={EARLY_ACCESS} big>Request early access</Button>
+        </div>
+      </Band>
+
+      <Band alt>
+        <Heading eyebrow="Five pillars, one decision" title={<>A thief can fake one. <span style={{ color: t.text3 }}>Not all five at once.</span></>} />
+        <div style={{ marginTop: 36, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 14 }}>
+          {PILLARS.map((p, n) => (
+            <div key={p.key} style={{ borderRadius: 20, border: `1px solid ${t.border}`, background: t.bg, padding: 22 }}>
+              <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".08em", color: t.brand }}>{String(n + 1).padStart(2, "0")} · {p.name.toUpperCase()}</div>
+              {(() => {
+                const st = status(p.signals);
+                const [fg, bg, word] = st === "today" ? [t.green, t.greenSoft, "IN AIVETH TODAY"] : st === "partly" ? [t.brand, t.brandSoft, "PARTLY IN AIVETH TODAY"] : [t.members, t.membersSoft, "COMING"];
+                return <span style={{ display: "inline-block", marginTop: 8, fontFamily: mono, fontSize: 10, letterSpacing: ".06em", color: fg, background: bg, padding: "2px 8px", borderRadius: 999 }}>{word}</span>;
+              })()}
+              <h2 style={{ margin: "10px 0 0", fontSize: 18, fontWeight: 600 }}>{p.asks}</h2>
+              <ul style={{ listStyle: "none", padding: 0, margin: "12px 0 0", display: "grid", gap: 6, fontSize: 14, color: t.text2 }}>
+                {p.signals.map(([x, today]) => (
+                  <li key={x} style={{ display: "flex", gap: 8, color: today ? t.text2 : t.text3 }}>
+                    {today ? <Check /> : <span aria-hidden="true" style={{ width: 16, flex: "none", textAlign: "center", color: t.members }}>◌</span>}
+                    {x}{!today && status(p.signals) === "partly" && <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: ".06em", color: t.members, marginLeft: 4, alignSelf: "center" }}>COMING</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p style={{ margin: "22px 0 0", fontSize: 14.5, color: t.text3, maxWidth: 760 }}>
+          A tick is a signal that already runs in Aiveth's sign-in today; ◌ is still to come. Action Trust brings them all to the moment of each risky action, with behaviour and one decision on top.
+        </p>
+      </Band>
+
+      <Band>
+        <div className="av-split" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 40, alignItems: "center" }}>
+          <div>
+            <Heading eyebrow="The trajectory, not a snapshot" title={<>People change slowly. <span style={{ color: t.text3 }}>Thieves change suddenly.</span></>}
+              lead="Everyone gets a little faster as they learn a system. So Action Trust follows each person's own band and its slope over time. Inside the band is normal; a sudden jump or a sudden drop asks for proof. The band moves only after a strong proof — a passkey or DigiLocker — so a thief can never teach it his habits." />
+          </div>
+          <div style={{ borderRadius: 24, border: `1px solid ${t.border}`, background: t.surface, padding: 22 }}>
+            <Trajectory now="drop" />
+            <div style={{ marginTop: 6, fontSize: 13, color: t.text3 }}>Eight weeks of one person's typing, and an action typed far slower than her own band.</div>
+          </div>
+        </div>
+      </Band>
+
+      <Band alt>
+        <Heading eyebrow="Try it" title="Four people. One question each time." lead="Pick who is acting, and see what each pillar says and what Action Trust decides." />
+        <div style={{ marginTop: 32 }}><ActionTrustDemo /></div>
+      </Band>
+
+      <Band>
+        <Heading eyebrow="Built for India" title={<>India's frauds, <span style={{ color: t.text3 }}>and what gives each away.</span></>} />
+        <div style={{ marginTop: 32, display: "grid", gap: 10 }}>
+          {FRAUD_MAP.map(([fraud, how, tell]) => (
+            <div key={fraud} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12, borderRadius: 16, border: `1px solid ${t.border}`, background: t.surface, padding: "16px 18px" }}>
+              <div><div style={{ fontWeight: 600 }}>{fraud}</div><div style={{ marginTop: 2, fontSize: 14, color: t.text3 }}>{how}</div></div>
+              <div style={{ fontSize: 14.5, color: t.text2 }}>{tell}</div>
+            </div>
+          ))}
+        </div>
+      </Band>
+
+      <Band alt>
+        <Heading eyebrow="Our promises" title="Strong on fraud. Careful with people." />
+        <div className="av-grid3" style={{ marginTop: 32, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 14 }}>
+          {PROMISES.map(([title, text]) => (
+            <div key={title} style={{ borderTop: `2px solid ${t.brand}`, paddingTop: 14 }}>
+              <h3 style={{ margin: 0, fontSize: 16.5, fontWeight: 600 }}>{title}</h3>
+              <p style={{ margin: "6px 0 0", fontSize: 15, color: t.text2 }}>{text}</p>
+            </div>
+          ))}
+        </div>
+        <div style={{ marginTop: 36, borderRadius: 24, border: `1px solid ${t.border}`, background: t.bg, padding: "clamp(22px, 3vw, 36px)", display: "flex", gap: 20, flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ maxWidth: 620 }}>
+            <div style={{ fontSize: 20, fontWeight: 600, letterSpacing: "-0.015em" }}>Building it with a few founding partners.</div>
+            <div style={{ marginTop: 6, color: t.text2 }}>If your organization moves money, pays claims or changes bank details online, tell us about your risky actions — we'll shape Action Trust around them.</div>
+          </div>
+          <Button href={EARLY_ACCESS}>Request early access</Button>
+        </div>
+      </Band>
+    </SiteLayout>
+  );
+}

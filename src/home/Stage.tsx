@@ -31,14 +31,10 @@ export const TONE = (tone: Risk["tone"]): [string, string] => ({
 
 const CSS = FLOATING.map((f, i) => `.av-float-${i}{position:absolute;${f.spot};animation:av-bob ${7 + i}s ease-in-out ${i * 0.8}s infinite alternate}`).join("") +
   "@keyframes av-bob{from{transform:translateY(0)}to{transform:translateY(-10px)}}" +
-  "@keyframes av-drift-a{from{transform:translate(0,0)}to{transform:translate(36px,24px)}}" +
-  "@keyframes av-drift-b{from{transform:translate(0,0)}to{transform:translate(-32px,-28px)}}" +
   ".av-stage{position:relative;overflow:hidden;border-radius:28px;padding:clamp(20px,4vw,56px) clamp(14px,3vw,48px) clamp(24px,4vw,56px)}" +
   ".av-floats{display:contents}.av-float-row{display:none}" +
   "@media (max-width:1099px){.av-floats{display:none}.av-float-row{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 2px;scroll-snap-type:x mandatory}.av-float-row>*{scroll-snap-align:start;flex:none}}" +
-  ".av-tab{border:0;background:transparent;border-radius:999px;padding:0 16px;height:36px;font-size:14px;font-weight:500}" +
-  "@media (max-width:479px){.av-tab{padding:0 11px;font-size:13px}}" +
-  "@media (prefers-reduced-motion:reduce){[class^='av-float-'],.av-glow{animation:none!important}}";
+  "@media (prefers-reduced-motion:reduce){[class^='av-float-']{animation:none!important}}";
 
 /** A small glass card: the number, the fact, the source — a button that opens the details. */
 export function RiskChip({ risk, onOpen, wide }: { risk: Risk; onOpen: (r: Risk) => void; wide?: boolean }) {

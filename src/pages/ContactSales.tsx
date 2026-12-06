@@ -10,6 +10,10 @@ import { GridStyle } from "@/home/Sections";
 
 /** The keys Aiveth accepts (`plan_choice.SIZES`, `plans.PLANS` in the product). */
 const SIZES: [string, string][] = [["one", "Just me"], ["small", "2 to 50"], ["medium", "51 to 500"], ["large", "More than 500"]];
+/** What a link can ask about besides a plan (`?interest=`): it starts the message for the visitor. */
+const INTERESTS: Record<string, string> = {
+  "action-trust": "We'd like early access to Action Trust. Our risky actions are: ",
+};
 const PLANS: [string, string][] = [["", "Not sure yet"], ["pro", "Pro"], ["business", "Business"], ["enterprise", "Enterprise"]];
 const NEXT = [
   "A person at Aiveth reads every request and replies within one working day.",
@@ -69,7 +73,8 @@ function Select({ value, onChange, required, children }: { value: string; onChan
 export default function ContactSales() {
   const [params] = useSearchParams();
   const fromPlan = PLANS.some(([k]) => k && k === params.get("plan")) ? params.get("plan") ?? "" : "";
-  const [form, setForm] = useState({ name: "", email: "", organization: "", size: "", plan: fromPlan, message: "", website: "" });
+  const fromInterest = INTERESTS[params.get("interest") ?? ""] ?? "";
+  const [form, setForm] = useState({ name: "", email: "", organization: "", size: "", plan: fromPlan, message: fromInterest, website: "" });
   const [token, setToken] = useState("");
   const [state, setState] = useState<{ kind: "idle" | "sending" | "done" | "failed"; line?: string }>({ kind: "idle" });
   const onToken = useRef((v: string) => setToken(v)).current;

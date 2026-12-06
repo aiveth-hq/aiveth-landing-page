@@ -8,6 +8,7 @@
 - [Security and compliance](https://www.aiveth.com/security): how Aiveth protects sign-in, DPDP Act and CERT-In
 - [DPDP Act](https://www.aiveth.com/dpdp): consent, people's rights, children, erasure and breach notices
 - [AI agents](https://www.aiveth.com/ai-agents): short-lived tokens, limits, a person's approval, an MCP server
+- [Action Trust (in development)](https://www.aiveth.com/action-trust): a check before every risky action — identity, behaviour, context, proof and intent, one decision
 - [Integrations](https://www.aiveth.com/integrations): identity providers, security tools and SDKs
 - [Pricing](https://www.aiveth.com/pricing): a free plan; paid plans through sales
 

@@ -14,6 +14,7 @@ import Terms from "./pages/Terms";
 import { Dpa, Subprocessors } from "./pages/Dpa";
 import Dpdp from "./pages/Dpdp";
 import AiAgents from "./pages/AiAgents";
+import ActionTrustPage from "./pages/ActionTrustPage";
 import NotFound from "./pages/NotFound";
 import { ThemeProvider } from "./theme/ThemeProvider";
 
@@ -49,6 +50,7 @@ function AppRoutes() {
         <Route path="/subprocessors" element={<Subprocessors />} />
         <Route path="/dpdp" element={<Dpdp />} />
         <Route path="/ai-agents" element={<AiAgents />} />
+        <Route path="/action-trust" element={<ActionTrustPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Analytics />
