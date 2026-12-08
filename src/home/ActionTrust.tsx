@@ -6,12 +6,12 @@ import { DECISION_TONE, Fusion, Rhythm, Trajectory, VIZ_CSS, toneOf } from "./Tr
 
 export { Trajectory };
 
-/** "In development · early access" — Action Trust is not a product people can use yet. */
-export function SoonTag() {
+/** "Early access" — Action Trust is live in Aiveth and offered to organizations one by one. */
+export function EarlyAccessTag() {
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 8, fontFamily: mono, fontSize: 11, letterSpacing: ".08em", color: t.members, background: t.membersSoft, padding: "4px 10px", borderRadius: 999 }}>
       <span style={{ width: 6, height: 6, borderRadius: 999, background: t.members }} />
-      IN DEVELOPMENT · EARLY ACCESS
+      EARLY ACCESS
     </span>
   );
 }
@@ -53,12 +53,12 @@ export function ActionTrustDemo() {
   );
 }
 
-/** The home page's section: what's coming next, honestly marked. */
+/** The home page's section: Action Trust, in early access, what runs today honestly marked. */
 export default function ActionTrust() {
   return (
     <section id="action-trust" style={{ borderBottom: `1px solid ${t.border}`, scrollMarginTop: 72 }}>
       <div style={{ ...wrap, paddingTop: "clamp(56px, 7vw, 96px)", paddingBottom: "clamp(56px, 7vw, 96px)" }}>
-        <SoonTag />
+        <EarlyAccessTag />
         <div style={{ marginTop: 14 }}>
           <Heading
             title={<>Signing in proves who opened the door. <span style={{ color: t.text3 }}>Action Trust checks who's acting now.</span></>}

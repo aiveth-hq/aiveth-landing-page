@@ -17,6 +17,7 @@ import AiAgents from "./pages/AiAgents";
 import ActionTrustPage from "./pages/ActionTrustPage";
 import NotFound from "./pages/NotFound";
 import { ThemeProvider } from "./theme/ThemeProvider";
+import ErrorBoundary from "./site/ErrorBoundary";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -32,27 +33,30 @@ function ScrollToTop() {
 }
 
 function AppRoutes() {
+  const { pathname } = useLocation();
   return (
     <ThemeProvider>
       <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/pricing" element={<Pricing />} />
-        <Route path="/security" element={<Security />} />
-        <Route path="/developers" element={<Developers />} />
-        <Route path="/integrations" element={<Integrations />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/contact-sales" element={<ContactSales />} />
-        <Route path="/privacy" element={<Privacy />} />
-        <Route path="/terms" element={<Terms />} />
-        <Route path="/dpa" element={<Dpa />} />
-        <Route path="/subprocessors" element={<Subprocessors />} />
-        <Route path="/dpdp" element={<Dpdp />} />
-        <Route path="/ai-agents" element={<AiAgents />} />
-        <Route path="/action-trust" element={<ActionTrustPage />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <ErrorBoundary resetKey={pathname}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/pricing" element={<Pricing />} />
+          <Route path="/security" element={<Security />} />
+          <Route path="/developers" element={<Developers />} />
+          <Route path="/integrations" element={<Integrations />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/contact-sales" element={<ContactSales />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/dpa" element={<Dpa />} />
+          <Route path="/subprocessors" element={<Subprocessors />} />
+          <Route path="/dpdp" element={<Dpdp />} />
+          <Route path="/ai-agents" element={<AiAgents />} />
+          <Route path="/action-trust" element={<ActionTrustPage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </ErrorBoundary>
       <Analytics />
       <SpeedInsights />
     </ThemeProvider>

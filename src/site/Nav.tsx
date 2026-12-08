@@ -64,6 +64,8 @@ export default function Nav() {
           <a href={SIGN_UP} style={{ padding: "10px 16px", borderRadius: 999, background: t.btnBg, color: t.btnText, fontSize: 14, fontWeight: 500 }}>Start free</a>
         </div>
         <div className="av-nav-narrow" style={{ marginLeft: "auto", alignItems: "center", gap: 8 }}>
+          {/* the one action stays in reach on a phone, beside the menu (the way most sites do it) */}
+          <a href={SIGN_UP} style={{ display: "inline-flex", alignItems: "center", minHeight: 40, padding: "0 14px", borderRadius: 999, background: t.btnBg, color: t.btnText, fontSize: 14, fontWeight: 500, whiteSpace: "nowrap" }}>Start free</a>
           <ThemeButton dark={dark} toggle={toggle} />
           <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="av-nav-panel" aria-label={open ? "Close menu" : "Open menu"} style={{ width: 40, height: 40, borderRadius: 999, border: `1px solid ${t.border}`, background: t.surface, color: t.text, display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">

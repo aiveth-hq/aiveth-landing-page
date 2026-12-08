@@ -54,6 +54,9 @@ export const siteCss =
   `.av a:hover{opacity:.8}` +
   `.av button{font:inherit;cursor:pointer}` +
   `@media (max-width:860px){.av .av-hide-sm{display:none!important}}` +
+  // "Skip to content": hidden until a keyboard reaches it, then the first thing on the page (WCAG 2.4.1).
+  `.av .av-skip{position:absolute;left:12px;top:-64px;z-index:60;padding:10px 18px;border-radius:999px;background:${theme.t.btnBg};color:${theme.t.btnText};font-weight:500}` +
+  `.av .av-skip:focus{top:12px}` +
   // Cards lift a little under the pointer; nothing moves for anyone who asked for less motion.
   `.av .av-card{transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s,border-color .25s}` +
   `@media (hover:hover) and (prefers-reduced-motion:no-preference){.av .av-card:hover{transform:translateY(-3px);border-color:${theme.t.brandLine}}}` +

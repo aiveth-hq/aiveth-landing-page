@@ -4,7 +4,7 @@ import { SEO_ACTION_TRUST } from "@/lib/seo";
 import SiteLayout from "@/site/SiteLayout";
 import { mono, t } from "@/site/theme";
 import { Button, Check, Heading, wrap } from "@/site/ui";
-import { ActionTrustDemo, EARLY_ACCESS, SoonTag, Trajectory } from "@/home/ActionTrust";
+import { ActionTrustDemo, EARLY_ACCESS, EarlyAccessTag, Trajectory } from "@/home/ActionTrust";
 import { FRAUD_MAP, PILLARS, PROMISES, status } from "@/home/actionTrustFacts";
 import LayerStack from "@/home/LayerStack";
 import { HowItWorks, WhatYouGet } from "@/home/ActionTrustExplain";
@@ -17,14 +17,14 @@ function Band({ children, alt }: { children: ReactNode; alt?: boolean }) {
   );
 }
 
-/** Action Trust — in development. Every "today" line is a feature Aiveth has now; the rest is
+/** Action Trust — early access. Every "today" line is a feature Action Trust runs now; the rest is
  *  marked as coming (plan: claude-task-plans/auth-product/Aiveth-Action-Trust-Plan.md). */
 export default function ActionTrustPage() {
   return (
     <SiteLayout>
       <SEOHead seo={SEO_ACTION_TRUST} path="/action-trust" />
       <Band>
-        <SoonTag />
+        <EarlyAccessTag />
         <h1 style={{ margin: "18px 0 0", maxWidth: 900, fontSize: "clamp(36px, 5.2vw, 72px)", lineHeight: 1.02, fontWeight: 500, letterSpacing: "-0.045em" }}>
           Credentials match.{" "}
           <span style={{ backgroundImage: t.grad, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>Behaviour doesn't.</span>
@@ -61,7 +61,7 @@ export default function ActionTrustPage() {
           ))}
         </div>
         <p style={{ margin: "22px 0 0", fontSize: 14.5, color: t.text3, maxWidth: 760 }}>
-          A tick is a signal that already runs in Aiveth's sign-in today; ◌ is still to come. Action Trust brings them all to the moment of each risky action, with behaviour and one decision on top.
+          A tick is a signal Action Trust runs today; ◌ is still to come. Together they meet at the moment of each risky action, with one decision on top.
         </p>
       </Band>
 
@@ -69,7 +69,7 @@ export default function ActionTrustPage() {
         <div className="av-split" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 40, alignItems: "center" }}>
           <div>
             <Heading eyebrow="The trajectory, not a snapshot" title={<>People change slowly. <span style={{ color: t.text3 }}>Thieves change suddenly.</span></>}
-              lead="Everyone gets a little faster as they learn a system. So Action Trust follows each person's own band and its slope over time. Inside the band is normal; a sudden jump or a sudden drop asks for proof. The band moves only after a strong proof — a passkey or DigiLocker — so a thief can never teach it his habits." />
+              lead="Everyone's typing and movement drift a little over weeks. So Action Trust follows each person's own band and where it is heading. Inside it is normal; a sudden jump or a sudden drop asks for proof. The band moves only after a strong proof — a passkey or a two-step code — or an outcome your team marks genuine, and only a little each week, so a thief can never teach it his habits." />
           </div>
           <div style={{ borderRadius: 24, border: `1px solid ${t.border}`, background: t.surface, padding: 22 }}>
             <Trajectory now="drop" />

@@ -5,6 +5,19 @@ All notable changes to aiveth-landing-page. Format: [Keep a Changelog](https://k
 ## [Unreleased]
 
 ### Added
+- 2026-12-08 — "Start free" in the phone's top bar, beside the menu; a "Skip to content" link for
+  keyboard users; a plain "Something went wrong" page (reload, home, contact) instead of a blank
+  screen when a page breaks.
+
+### Changed
+- 2026-12-08 — Action Trust caught up with the product: live in early access (no "in development"
+  anywhere, title included); behaviour, Notice, Compare, Decide, Receipt and A person are today;
+  each pillar lists what runs now (mouse, clicks and scrolling, habits over weeks, a new payee, a
+  live call, a passkey tied to the action, a step-up on your own login). Lines that weren't true are
+  gone: a call-back and "a person calls", a payee-name check, one device across many accounts,
+  DigiLocker as the proof that teaches behaviour; spotting a shared screen is marked as still to come.
+
+### Added
 - 2026-11-26 — caught up with the product: the Next.js SDK everywhere the SDKs are named; signed
   access tokens for your own API (developer bullet, a "Tokens for your API" guide, RFC 9068 and
   RFC 8707 in the standards); "Your coding agent" (Aiveth's MCP server) and "Branding" guides; the
