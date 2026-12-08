@@ -1,0 +1,61 @@
+import { useState } from "react";
+import { mono, t } from "@/site/theme";
+
+export interface Plate { name: string; asks: string; tone: string }
+
+const PLATE = 220;
+
+/** An exploded view: the layers of one decision drawn as plates pulled apart, each named, the
+ *  decision on top. Press (or hover with a mouse) to put them back together — one answer. At rest
+ *  it is exploded, so every layer is readable. Narrow screens get the named list only. */
+export function Exploded({ plates, top }: { plates: Plate[]; top: string }) {
+  const [together, setTogether] = useState(false);
+  const gap = together ? 8 : 46;
+  return (
+    <div>
+      <style dangerouslySetInnerHTML={{ __html: EXPLODED_CSS }} />
+      <div className="av-exploded" onMouseEnter={() => setTogether(true)} onMouseLeave={() => setTogether(false)}>
+        <div className="av-exploded-stack" aria-hidden="true" style={{ height: PLATE * 0.62 + gap * plates.length }}>
+          {[...plates, { name: "Decision", asks: top, tone: t.text }].map((p, i) => {
+            const isTop = i === plates.length;
+            return (
+              <div key={p.name} className="av-plate" style={{ top: (plates.length - i) * gap, zIndex: i,
+                background: isTop ? t.btnBg : t.surface, borderColor: isTop ? t.btnBg : t.border }}>
+                {isTop
+                  ? <span className="av-plate-word" style={{ color: t.btnText }}>ONE ANSWER</span>
+                  : <span className="av-plate-word" style={{ color: p.tone }}>{p.name.toUpperCase()}</span>}
+              </div>
+            );
+          })}
+        </div>
+        <ol className="av-exploded-labels" style={{ gap: together ? 6 : 14 }}>
+          {[{ name: "Decision", asks: top, tone: t.text }, ...[...plates].reverse()].map((p, i) => (
+            <li key={p.name} style={{ display: "flex", gap: 10, alignItems: "baseline" }}>
+              <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: 999, background: p.tone, flex: "none", transform: "translateY(-1px)" }} />
+              <span>
+                <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".08em", color: i === 0 ? t.text : p.tone }}>{p.name.toUpperCase()}</span>
+                <span style={{ display: "block", color: i === 0 ? t.text : t.text2, fontWeight: i === 0 ? 600 : 400 }}>{p.asks}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <button type="button" onClick={() => setTogether((v) => !v)} aria-pressed={together}
+        style={{ marginTop: 14, minHeight: 40, padding: "0 16px", borderRadius: 999, border: `1px solid ${t.border}`, background: t.surface, color: t.text, fontSize: 14, fontWeight: 500 }}>
+        {together ? "Pull the pillars apart" : "Put them together: one answer"}
+      </button>
+    </div>
+  );
+}
+
+const EXPLODED_CSS =
+  ".av-exploded{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}" +
+  ".av-exploded-stack{position:relative;transition:height .45s cubic-bezier(.16,1,.3,1)}" +
+  // an isometric plate: the top face of a box, drawn flat (no perspective, so it stays centred)
+  `.av-plate{position:absolute;left:50%;width:${PLATE}px;height:${PLATE}px;border-radius:26px;border:1px solid;` +
+  "transform:translate(-50%,-22%) rotate(-30deg) skewX(30deg) scaleY(.864);box-shadow:0 24px 50px rgba(0,0,0,.14);" +
+  "transition:top .5s cubic-bezier(.16,1,.3,1)}" +
+  ".av-plate-word{position:absolute;left:20px;bottom:18px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;font-weight:600}" +
+  ".av-exploded-labels{list-style:none;margin:0;padding:0;display:grid;transition:gap .4s cubic-bezier(.16,1,.3,1)}" +
+  "@media (max-width:760px){.av-exploded{grid-template-columns:1fr}.av-exploded-stack{display:none}}" +
+  "@media (prefers-reduced-motion:reduce){.av-plate,.av-exploded-stack,.av-exploded-labels{transition:none}}";

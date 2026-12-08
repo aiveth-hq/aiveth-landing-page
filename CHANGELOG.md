@@ -5,6 +5,14 @@ All notable changes to aiveth-landing-page. Format: [Keep a Changelog](https://k
 ## [Unreleased]
 
 ### Added
+- 2026-12-08 — the problem and the answer, shown: "Fraud doesn't break in. It signs in." with a
+  spotlight over a session (what every usual check sees vs what Action Trust sees) and a before /
+  after slider (sign-in only vs with Action Trust), on the home page and the Action Trust page.
+  "Two ways to use it": all of Aiveth, or Action Trust alone beside the login you already have —
+  plug in, plug out (add-on mode). Action Trust page: a split-flap board of the four decisions, the
+  five pillars as an exploded view, behaviour as a particle portrait of a typing rhythm; magnetic
+  main buttons; the 404 heading falls into place. Effects live in `src/effects/` — every one is
+  readable at rest, stills for reduced motion and touch, pauses off screen.
 - 2026-12-08 — "Start free" in the phone's top bar, beside the menu; a "Skip to content" link for
   keyboard users; a plain "Something went wrong" page (reload, home, contact) instead of a blank
   screen when a page breaks.

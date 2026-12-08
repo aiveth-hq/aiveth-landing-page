@@ -3,6 +3,7 @@ import { SIGN_UP, salesPage } from "@/lib/links";
 import { mono, t } from "@/site/theme";
 import { Button, wrap } from "@/site/ui";
 import Stage from "./Stage";
+import { Magnetic } from "@/effects/Magnetic";
 
 /** What the free plan and every plan carry — the trust strip under the buttons (all true today). */
 const STRIP = ["Free plan · No card", "Production data in India", "OpenID Connect · SAML · SCIM", "DPDP consent built in"];
@@ -25,7 +26,7 @@ export default function Hero() {
           Passkeys, two-step, single sign-on, roles, sign-in for AI agents and DPDP consent today — and Action Trust, in early access, to check every risky action after sign-in. One service, with production data in India.
         </p>
         <div style={{ marginTop: 34, display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-          <Button href={SIGN_UP} big>Start free</Button>
+          <Magnetic><Button href={SIGN_UP} big>Start free</Button></Magnetic>
           <Button href={salesPage()} kind="quiet" big>Talk to sales</Button>
         </div>
         <ul aria-label="What you get" style={{ listStyle: "none", padding: 0, margin: "28px auto 0", display: "flex", gap: 8, justifyContent: "center", flexWrap: "wrap" }}>

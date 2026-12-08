@@ -44,3 +44,6 @@ npx tsc --noEmit  # typecheck only
 - 🎨 The look is the Gooclaim Design System (`/Users/kumarmayank/Gooclaom-ClaimOS/Gooclaim-Design-System/`):
   ink pill buttons, one gradient phrase per screen, glass only on a stage, weight-500 headlines.
   Nothing waits at opacity 0 for a scroll (no reveal-on-scroll); ambient motion stops for reduced motion.
+- Effects (`src/effects/`: split-flap, spotlight, before/after, exploded view, rhythm portrait, magnetic,
+  gravity text) share `motion.ts` (reduced motion, fine pointer, on screen). Each must read fully at rest,
+  have a button / keyboard way for what a mouse does, and say "an illustration" when its data is made up.
