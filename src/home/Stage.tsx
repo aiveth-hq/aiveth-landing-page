@@ -5,7 +5,7 @@ import { checkedOn, type Risk } from "./riskFacts";
 
 /* The product stage (design system §5 "the stage"): the sign-in product in four views behind a
  * segmented control, mesh glows drifting slowly behind it. It sits in the Product section; the
- * facts with their sources live in "Why now" (Risks), shown once. RiskChip / RiskDialog are shared
+ * facts with their sources live in the Problem section (`Problem.tsx`), shown once. RiskChip / RiskDialog are shared
  * with the AI agents and DPDP pages. */
 
 const VIEWS = [
