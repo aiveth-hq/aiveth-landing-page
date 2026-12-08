@@ -22,6 +22,16 @@ All notable changes to aiveth-landing-page. Format: [Keep a Changelog](https://k
   screen when a page breaks.
 
 ### Changed
+- 2026-12-08 — one story, top to bottom (founder; the research on product pages: problem first, one
+  idea per section). Home: hero → works with → **the problem** (three gaps — at the door, after the
+  door, the law — each with its numbers and sources, incl. ₹22,845 crore lost to cyber fraud in 2024,
+  Ministry of Home Affairs, and card and internet fraud = 56.5% of bank fraud cases, RBI 2024-25; then
+  the spotlight) → **the answer** (one service, an answer for each gap; the before / after) → **how it
+  works** in three steps → product → two ways → who it's for → DPDP → developers → FAQ → start. "Why
+  now" and "Your look, your rules" are gone (their facts sit in the problem). Action Trust page: hero →
+  the problem (fraud numbers + spotlight) → the five pillars only → behaviour up close (who is typing,
+  and how it changes, together) → what you get → two ways → India's frauds → promises. The eight
+  layers are gone from the site (they're engineering, not a buyer's question).
 - 2026-12-08 — one story, no repeats: the home page's old Action Trust demo is gone (the hero's live
   check shows the same four scenarios); the sign-in product's four views moved from under the hero
   into the Product section, without the floating fact cards (the facts live once, in "Why now"). The

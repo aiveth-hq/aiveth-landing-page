@@ -87,19 +87,6 @@ export const PROMISES: [string, string][] = [
   ["Data stays in India", "With DPDP consent first, deletion on request — and children are never profiled."],
 ];
 
-/** The eight layers, bottom (L0) to top (L7) — in plain words, no jargon. `status` is honest:
- *  today = in Aiveth now · partly = some of it is · coming = still to build. */
-export const LAYERS: { code: string; name: string; simple: string; asha: string; status: "today" | "partly" | "coming" }[] = [
-  { code: "L0", name: "Notice", simple: "On the page, it notices how someone types, moves the mouse and scrolls — only the timing, never what they type.", asha: "Asha types her new account number. It notices the rhythm, not the digits.", status: "today" },
-  { code: "L1", name: "Clues", simple: "It gathers clues about the moment: which device, which place, whether this account is new.", asha: "Same laptop as always, same city — but this payee was added two minutes ago.", status: "today" },
-  { code: "L2", name: "Compare", simple: "It compares this moment with how the person usually is, and where their habits are heading — and spots bots, copying and nervous pauses.", asha: "Her typing is slower than her usual band, with long pauses.", status: "today" },
-  { code: "L3", name: "Proof", simple: "When unsure, it asks for something only the real person has — a passkey tied to this one action, or a two-step code.", asha: "Asha is asked to confirm with her passkey.", status: "today" },
-  { code: "L4", name: "Decide", simple: "It weighs everything and gives one clear answer: go ahead, check again, wait, or stop.", asha: "Answer: wait — this change needs a second look.", status: "today" },
-  { code: "L5", name: "Receipt", simple: "When it says go ahead, it gives a receipt for that one action that can't be faked or changed.", asha: "Her app keeps the receipt: who changed what, when, and why it was allowed.", status: "today" },
-  { code: "L6", name: "A person", simple: "When it says wait, a person on your team reads the reasons and approves or stops it.", asha: "Someone on the team sees why it waited, and decides.", status: "today" },
-  { code: "L7", name: "Learn", simple: "Every proven session teaches it a little more about the person, and every decision is kept for auditors. Learning better rules from outcomes is still to come.", asha: "Asha proved it was her — next time it knows a little more about her.", status: "partly" },
-];
-
 /** What Aiveth gives — grouped by who gets it (the plan's list, in short). */
 export const GIVES: { who: string; items: string[] }[] = [
   { who: "Your app", items: ["One answer: go ahead, check again, wait or stop", "A risk score from 0 to 100, and how sure it is", "The reasons, in codes and in plain words", "The next step, ready to show", "A receipt for every allowed action"] },

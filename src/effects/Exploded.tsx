@@ -8,13 +8,13 @@ const PLATE = 220;
 /** An exploded view: the layers of one decision drawn as plates pulled apart, each named, the
  *  decision on top. Press (or hover with a mouse) to put them back together — one answer. At rest
  *  it is exploded, so every layer is readable. Narrow screens get the named list only. */
-export function Exploded({ plates, top }: { plates: Plate[]; top: string }) {
+export function Exploded({ plates, top, labels = true }: { plates: Plate[]; top: string; labels?: boolean }) {
   const [together, setTogether] = useState(false);
   const gap = together ? 8 : 46;
   return (
     <div>
       <style dangerouslySetInnerHTML={{ __html: EXPLODED_CSS }} />
-      <div className="av-exploded" onMouseEnter={() => setTogether(true)} onMouseLeave={() => setTogether(false)}>
+      <div className={labels ? "av-exploded" : "av-exploded av-exploded--plates"} onMouseEnter={() => setTogether(true)} onMouseLeave={() => setTogether(false)}>
         <div className="av-exploded-stack" aria-hidden="true" style={{ height: PLATE * 0.62 + gap * plates.length }}>
           {[...plates, { name: "Decision", asks: top, tone: t.text }].map((p, i) => {
             const isTop = i === plates.length;
@@ -28,7 +28,7 @@ export function Exploded({ plates, top }: { plates: Plate[]; top: string }) {
             );
           })}
         </div>
-        <ol className="av-exploded-labels" style={{ gap: together ? 6 : 14 }}>
+        {labels && <ol className="av-exploded-labels" style={{ gap: together ? 6 : 14 }}>
           {[{ name: "Decision", asks: top, tone: t.text }, ...[...plates].reverse()].map((p, i) => (
             <li key={p.name} style={{ display: "flex", gap: 10, alignItems: "baseline" }}>
               <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: 999, background: p.tone, flex: "none", transform: "translateY(-1px)" }} />
@@ -38,9 +38,9 @@ export function Exploded({ plates, top }: { plates: Plate[]; top: string }) {
               </span>
             </li>
           ))}
-        </ol>
+        </ol>}
       </div>
-      <button type="button" onClick={() => setTogether((v) => !v)} aria-pressed={together}
+      <button type="button" className="av-exploded-toggle" onClick={() => setTogether((v) => !v)} aria-pressed={together}
         style={{ marginTop: 14, minHeight: 40, padding: "0 16px", borderRadius: 999, border: `1px solid ${t.border}`, background: t.surface, color: t.text, fontSize: 14, fontWeight: 500 }}>
         {together ? "Pull the pillars apart" : "Put them together: one answer"}
       </button>
@@ -57,5 +57,6 @@ const EXPLODED_CSS =
   "transition:top .5s cubic-bezier(.16,1,.3,1)}" +
   ".av-plate-word{position:absolute;left:20px;bottom:18px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.1em;font-weight:600}" +
   ".av-exploded-labels{list-style:none;margin:0;padding:0;display:grid;transition:gap .4s cubic-bezier(.16,1,.3,1)}" +
-  "@media (max-width:760px){.av-exploded{grid-template-columns:1fr}.av-exploded-stack{display:none}}" +
+  ".av-exploded--plates{grid-template-columns:1fr;justify-items:center}.av-exploded--plates .av-exploded-stack{width:100%}" +
+  "@media (max-width:760px){.av-exploded{grid-template-columns:1fr}.av-exploded-stack{display:none}.av-exploded--plates+.av-exploded-toggle{display:none}}" +
   "@media (prefers-reduced-motion:reduce){.av-plate,.av-exploded-stack,.av-exploded-labels{transition:none}}";

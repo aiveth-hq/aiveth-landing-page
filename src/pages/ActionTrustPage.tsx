@@ -6,9 +6,8 @@ import { mono, t } from "@/site/theme";
 import { Button, Check, Heading, wrap } from "@/site/ui";
 import { EARLY_ACCESS, EarlyAccessTag, Trajectory } from "@/home/ActionTrust";
 import { FRAUD_MAP, PILLARS, PROMISES, status } from "@/home/actionTrustFacts";
-import LayerStack from "@/home/LayerStack";
 import { WhatYouGet } from "@/home/ActionTrustExplain";
-import ProblemSolution from "@/home/ProblemSolution";
+import Problem from "@/home/Problem";
 import TwoWays from "@/home/TwoWays";
 import { SCENARIOS } from "@/home/actionTrustFacts";
 import { DECISION_TONE, toneOf } from "@/home/TrustViz";
@@ -62,12 +61,12 @@ export default function ActionTrustPage() {
         </div>
       </Band>
 
-      <ProblemSolution />
+      <Problem only="after" />
 
       <Band alt id="pillars">
         <Heading eyebrow="Five pillars, one decision" title={<>A thief can fake one. <span style={{ color: t.text3 }}>Not all five at once.</span></>}
           lead="Each pillar answers its own question. Together they give one answer — so faking a password, a code or a device is never enough." />
-        <div style={{ marginTop: 36 }}><Exploded plates={PLATES} top="Allow · verify again · hold · deny" /></div>
+        <div style={{ marginTop: 36 }}><Exploded plates={PLATES} top="Allow · verify again · hold · deny" labels={false} /></div>
         <div style={{ marginTop: 48, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 14 }}>
           {PILLARS.map((p, n) => (
             <div key={p.key} style={{ borderRadius: 20, border: `1px solid ${t.border}`, background: t.bg, padding: 22 }}>
@@ -95,37 +94,27 @@ export default function ActionTrustPage() {
       </Band>
 
       <Band id="behaviour">
-        <div className="av-split" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", gap: 40, alignItems: "center" }}>
-          <Heading eyebrow="Behaviour, up close" title={<>A password can be stolen. <span style={{ color: t.text3 }}>A rhythm can't.</span></>}
-            lead="Everyone types their own email the same way, key by key — how long each key is held, the gap before the next — and moves, clicks and scrolls in their own way. Action Trust learns each person's own pattern, only from sessions they proved, and never what they typed." />
-          <div style={{ borderRadius: 24, border: `1px solid ${t.border}`, background: t.stage, padding: 22 }}><RhythmPortrait /></div>
-        </div>
-      </Band>
-
-      <Band alt>
-        <div className="av-split" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 40, alignItems: "center" }}>
-          <div>
-            <Heading eyebrow="The trajectory, not a snapshot" title={<>People change slowly. <span style={{ color: t.text3 }}>Thieves change suddenly.</span></>}
-              lead="Everyone's typing and movement drift a little over weeks. So Action Trust follows each person's own band and where it is heading. Inside it is normal; a sudden jump or a sudden drop asks for proof. The band moves only after a strong proof — a passkey or a two-step code — or an outcome your team marks genuine, and only a little each week, so a thief can never teach it his habits." />
+        <Heading eyebrow="Behaviour, up close" title={<>A password can be stolen. <span style={{ color: t.text3 }}>A rhythm can't.</span></>}
+          lead="Action Trust learns each person's own way of typing, moving, clicking and scrolling — only from sessions they proved, never what they typed — and follows it as it changes slowly over weeks. A thief has to match how they act today." />
+        <div style={{ marginTop: 32, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 380px), 1fr))", gap: 16 }}>
+          <div style={{ borderRadius: 24, border: `1px solid ${t.border}`, background: t.stage, padding: 22 }}>
+            <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".08em", color: t.brand, marginBottom: 12 }}>WHO IS TYPING</div>
+            <RhythmPortrait />
           </div>
           <div style={{ borderRadius: 24, border: `1px solid ${t.border}`, background: t.surface, padding: 22 }}>
+            <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".08em", color: t.brand, marginBottom: 12 }}>HOW IT CHANGES · PEOPLE SLOWLY, THIEVES SUDDENLY</div>
             <Trajectory now="drop" />
-            <div style={{ marginTop: 6, fontSize: 13, color: t.text3 }}>Eight weeks of one person's typing, and an action typed far slower than her own band.</div>
+            <div style={{ marginTop: 6, fontSize: 13, color: t.text3 }}>Eight weeks of one person's typing, and an action typed far slower than her own band. The band moves only after a strong proof, and only a little each week — so a thief can never teach it his habits.</div>
           </div>
         </div>
       </Band>
 
-      <TwoWays id="plug-in" />
-
       <Band alt>
-        <Heading eyebrow="The layers" title={<>Eight layers. <span style={{ color: t.text3 }}>One answer at the top.</span></>} lead="Move over a layer to see what it does, in plain words — or follow one action from the bottom to the top." />
-        <div style={{ marginTop: 36 }}><LayerStack /></div>
-      </Band>
-
-      <Band>
         <Heading eyebrow="What you get" title={<>Not just a score. <span style={{ color: t.text3 }}>What happens next, handled.</span></>} />
         <div style={{ marginTop: 32 }}><WhatYouGet /></div>
       </Band>
+
+      <TwoWays id="plug-in" />
 
       <Band alt>
         <Heading eyebrow="Built for India" title={<>India's frauds, <span style={{ color: t.text3 }}>and what gives each away.</span></>} />

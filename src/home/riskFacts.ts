@@ -1,7 +1,8 @@
 /**
  * The problems an organization's sign-in faces now and next — each one a published fact with its
  * source and the date we checked it (the design system's "source & date" rule: no number without
- * where it came from). Shown floating on the hero stage and in full under "Why now".
+ * where it came from). Shown in the home page's Problem section (`Problem.tsx`, grouped: at the door,
+ * after the door, the law), on the Action Trust, AI agents and DPDP pages.
  *
  * 🔴 Every `aiveth` line must be true in the product today (CLAUDE.md). Recheck every figure when
  * a newer edition of its report comes out, and change `checked`.
@@ -28,6 +29,7 @@ export interface Risk {
 }
 
 const CHECKED = "2026-12-06";
+const CHECKED_FRAUD = "2026-12-08";
 
 export const RISKS: Risk[] = [
   {
@@ -113,6 +115,34 @@ export const RISKS: Risk[] = [
     url: "https://www.gartner.com/en/newsroom/press-releases/2025-03-18-gartner-predicts-ai-agents-will-reduce-the-time-it-takes-to-exploit-account-exposures-by-50-percent-by-2027",
     checked: CHECKED,
     tone: "members",
+  },
+  {
+    key: "cyber-fraud",
+    short: "MHA · Lok Sabha 2025",
+    stat: "₹22,845 cr",
+    title: "lost by people in India to cyber fraud in 2024",
+    detail:
+      "Citizens reported losing ₹22,845.73 crore to cyber fraud in 2024, on the National Cybercrime Reporting Portal and the citizen financial cyber fraud reporting system run by I4C, the Ministry of Home Affairs told the Lok Sabha.",
+    aiveth:
+      "Action Trust checks the moment of each risky action — how the person types and moves, the device, a new payee, a live call — and can ask for a passkey or hold the action for a person on your team.",
+    source: "Ministry of Home Affairs, answer in the Lok Sabha, 2 December 2025",
+    url: "https://www.mha.gov.in/MHA1/Par2017/pdfs/par2025-pdfs/LS02122025/432.pdf",
+    checked: CHECKED_FRAUD,
+    tone: "danger",
+  },
+  {
+    key: "card-internet",
+    short: "RBI Annual Report 2024-25",
+    stat: "56.5%",
+    title: "of bank fraud cases were card and internet fraud",
+    detail:
+      "Of the 23,953 bank fraud cases of ₹1 lakh and above in 2024-25, 13,516 were card and internet frauds — the largest kind by number, the RBI's annual report says.",
+    aiveth:
+      "These frauds happen after a genuine sign-in. Action Trust asks before the payment or the change, and an action can require a passkey tied to it — never only an OTP.",
+    source: "Reserve Bank of India, Annual Report 2024-25",
+    url: "https://www.rbi.org.in/Scripts/AnnualReportMainDisplay.aspx",
+    checked: CHECKED_FRAUD,
+    tone: "amber",
   },
 ];
 

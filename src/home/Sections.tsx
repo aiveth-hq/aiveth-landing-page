@@ -183,30 +183,6 @@ export function DpdpTrack() {
   );
 }
 
-export function Enterprise() {
-  const rows = [
-    ["Your brand", "Your logo, colours, fonts, background and words on the sign-in card and in emails, your own sign-in address, and a sign-in button in your look for your app."],
-    ["Twelve languages", "The sign-in card speaks your people's language, chosen from their browser."],
-    ["Session control", "Idle sign-out, country rules, session watch, remembered devices and device-bound sessions."],
-    ["Emergency accounts", "Require single sign-on and keep up to two emergency accounts, so you can still get in when your identity provider is down."],
-  ];
-  return (
-    <Section alt>
-      <div className="av-split">
-        <Heading eyebrow="For every organization" title="Your look, your rules." lead="Aiveth works for a five-person team and for an enterprise with its own identity provider, from the same console." />
-        <div style={{ display: "grid", gap: 14 }}>
-          {rows.map(([title, text]) => (
-            <div key={title} style={{ borderRadius: 16, border: `1px solid ${t.border}`, background: t.bg, padding: "18px 20px" }}>
-              <div style={{ fontWeight: 600 }}>{title}</div>
-              <div style={{ marginTop: 4, fontSize: 15, color: t.text2 }}>{text}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </Section>
-  );
-}
-
 export function FinalCta() {
   return (
     <section style={{ borderBottom: `1px solid ${t.border}` }}>
