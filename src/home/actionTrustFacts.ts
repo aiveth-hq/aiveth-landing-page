@@ -33,9 +33,6 @@ export interface Scenario {
   reasons: string[];
   /** Typing speed at the moment of the action, against the person's own band (see the chart). */
   now: "inside" | "jump" | "drop" | "slow";
-  /** How alike this session's rhythm is to hers (an illustration), and what the strip shows. */
-  rhythmMatch: number;
-  rhythmNote: string;
 }
 
 export const SCENARIOS: Scenario[] = [
@@ -46,8 +43,6 @@ export const SCENARIOS: Scenario[] = [
     decision: "Allow",
     reasons: ["Typing within her own band", "Known device, usual city", "A strong, fresh sign-in"],
     now: "inside",
-    rhythmMatch: 94,
-    rhythmNote: "Her own rhythm: a little quicker than her usual, the same shape.",
   },
   {
     key: "stolen", label: "Stolen password",
@@ -56,8 +51,6 @@ export const SCENARIOS: Scenario[] = [
     decision: "Verify again",
     reasons: ["Typing far outside her band", "Signed in from a new device today", "Asks for her passkey — an OTP is not enough"],
     now: "drop",
-    rhythmMatch: 41,
-    rhythmNote: "Uneven holds and long, irregular gaps — someone unfamiliar with her own details.",
   },
   {
     key: "coached", label: "Coached on a call",
@@ -66,8 +59,6 @@ export const SCENARIOS: Scenario[] = [
     decision: "Hold",
     reasons: ["Long pauses, account number pasted", "A live call during the action", "First transfer to a payee made minutes ago"],
     now: "slow",
-    rhythmMatch: 63,
-    rhythmNote: "Her hands, but two long pauses — and an account number pasted, not typed.",
   },
   {
     key: "bot", label: "A bot",
@@ -76,8 +67,6 @@ export const SCENARIOS: Scenario[] = [
     decision: "Deny",
     reasons: ["Inhumanly even input", "A copy of an earlier session", "Input made by a script"],
     now: "jump",
-    rhythmMatch: 12,
-    rhythmNote: "Every key held and spaced exactly alike — no person types like a metronome.",
   },
 ];
 
@@ -109,16 +98,6 @@ export const LAYERS: { code: string; name: string; simple: string; asha: string;
   { code: "L5", name: "Receipt", simple: "When it says go ahead, it gives a receipt for that one action that can't be faked or changed.", asha: "Her app keeps the receipt: who changed what, when, and why it was allowed.", status: "today" },
   { code: "L6", name: "A person", simple: "When it says wait, a person on your team reads the reasons and approves or stops it.", asha: "Someone on the team sees why it waited, and decides.", status: "today" },
   { code: "L7", name: "Learn", simple: "Every proven session teaches it a little more about the person, and every decision is kept for auditors. Learning better rules from outcomes is still to come.", asha: "Asha proved it was her — next time it knows a little more about her.", status: "partly" },
-];
-
-/** How it works — one action, step by step (the plan's flow, in plain words). */
-export const FLOW: [string, string][] = [
-  ["Asha signs in", "As she always does — with Aiveth, or the sign-in her app already has."],
-  ["She opens a risky screen", "Change bank account. Quietly, the timing of her typing is noticed — never the digits."],
-  ["She taps Save", "Before saving, her app asks Aiveth one question: is this safe?"],
-  ["Five pillars weigh in", "Identity, behaviour, context, proof and intent — each says fits, doubt or doesn't fit."],
-  ["One answer comes back", "Go ahead, check again, wait, or stop — with the reasons in plain words."],
-  ["What happens next is handled", "A passkey to confirm, or a person on your team to decide. Every step is recorded."],
 ];
 
 /** What Aiveth gives — grouped by who gets it (the plan's list, in short). */

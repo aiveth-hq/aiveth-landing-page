@@ -3,6 +3,7 @@ import { DOCS, SIGN_UP, salesPage } from "@/lib/links";
 import { mono, t } from "@/site/theme";
 import { Button, Check, Heading, Icon, wrap } from "@/site/ui";
 import DevCode from "./DevCode";
+import Stage from "./Stage";
 
 const GRID_CSS = ".av-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}" +
   ".av-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}" +
@@ -50,7 +51,8 @@ export function Features() {
   return (
     <Section id="product">
       <Heading eyebrow="Product" title="Everything sign-in needs, in one place." lead="Turn on what your organization needs from the console. Your apps get one standard way to sign people in." />
-      <div className="av-grid3" style={{ marginTop: 40 }}>
+      <div style={{ marginTop: 40 }}><Stage /></div>
+      <div className="av-grid3" style={{ marginTop: 24 }}>
         <Card icon={I.key} title="Every way to sign in" tone={blue}>Passwords checked against breach lists, passkeys, email codes, Google, Microsoft and GitHub, and phone sign-in in India.</Card>
         <Card icon={I.shield} title="Two-step and attack protection" tone={green}>Authenticator apps and passkeys as a second step, recovery codes, bot checks, and alerts for a new device or impossible travel.</Card>
         <Card icon={I.building} title="Single sign-on and user sync" tone={violet}>Connect your customers' identity providers with OIDC or SAML, keep people in step with SCIM, and require single sign-on for a verified domain.</Card>

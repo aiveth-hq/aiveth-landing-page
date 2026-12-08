@@ -5,6 +5,10 @@ All notable changes to aiveth-landing-page. Format: [Keep a Changelog](https://k
 ## [Unreleased]
 
 ### Added
+- 2026-12-08 — a new hero: the promise on the left ("Know who's acting. Not just who signed in.", all
+  of Aiveth or Action Trust alone), and on the right Action Trust checking a risky action live — each
+  pillar answers in turn, the decision flips onto a split-flap board, four scenarios to pick from
+  (sample data, labelled). The dot grid lights up under the pointer. Phones: the promise first, centred.
 - 2026-12-08 — the problem and the answer, shown: "Fraud doesn't break in. It signs in." with a
   spotlight over a session (what every usual check sees vs what Action Trust sees) and a before /
   after slider (sign-in only vs with Action Trust), on the home page and the Action Trust page.
@@ -18,6 +22,11 @@ All notable changes to aiveth-landing-page. Format: [Keep a Changelog](https://k
   screen when a page breaks.
 
 ### Changed
+- 2026-12-08 — one story, no repeats: the home page's old Action Trust demo is gone (the hero's live
+  check shows the same four scenarios); the sign-in product's four views moved from under the hero
+  into the Product section, without the floating fact cards (the facts live once, in "Why now"). The
+  Action Trust page drops "How it works" and "Try it" (the problem / answer, the split-flap board and
+  the behaviour and trajectory sections tell the same). Their unused code is gone.
 - 2026-12-08 — Action Trust caught up with the product: live in early access (no "in development"
   anywhere, title included); behaviour, Notice, Compare, Decide, Receipt and A person are today;
   each pillar lists what runs now (mouse, clicks and scrolling, habits over weeks, a new payee, a
