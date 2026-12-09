@@ -47,8 +47,8 @@ export default function LiveCheck() {
       </div>
 
       <div style={{ position: "relative", marginTop: 14, borderRadius: 18, background: t.glass, border: `1px solid ${t.glassLine}`, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", padding: "12px 14px" }}>
-        <div style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: ".08em", color: t.text3 }}>RISKY ACTION · CHANGE_PAYOUT_ACCOUNT</div>
-        <div style={{ marginTop: 4, fontWeight: 600 }}>New payout account ••6614</div>
+        <div style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: ".08em", color: t.text3 }}>RISKY ACTION</div>
+        <div style={{ marginTop: 4, fontWeight: 600 }}>Change payout account to ••6614</div>
         <div key={s.key} className="gc-row-in" style={{ marginTop: 2, fontSize: 13.5, color: t.text2 }}>{s.story}</div>
       </div>
 

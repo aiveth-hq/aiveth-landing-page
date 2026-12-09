@@ -9,7 +9,7 @@ import { EARLY_ACCESS } from "./ActionTrust";
 const WHOLE = ["Sign-in: passkeys, two-step, single sign-on, SCIM", "People, roles and fine-grained permissions",
   "Sign-in for AI agents, and DPDP consent", "Action Trust before every risky action"];
 const ALONE = ["Keep Auth0, Okta or your own login — Aiveth checks your login's token",
-  "One call before each risky action: allow, verify again, hold or deny", "Start watch only: see every answer before it stops anyone",
+  "One call before each risky action: allow, verify again, hold or refuse", "Start watch only: see every answer before it stops anyone",
   "Plug out any time — stop calling it, nothing else changes"];
 
 const CODE = `const answer = await aiveth.actions.check({

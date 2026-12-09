@@ -66,7 +66,7 @@ export default function ActionTrustPage() {
       <Band alt id="pillars">
         <Heading eyebrow="Five pillars, one decision" title={<>A thief can fake one. <span style={{ color: t.text3 }}>Not all five at once.</span></>}
           lead="Each pillar answers its own question. Together they give one answer — so faking a password, a code or a device is never enough." />
-        <div style={{ marginTop: 36 }}><Exploded plates={PLATES} top="Allow · verify again · hold · deny" labels={false} /></div>
+        <div style={{ marginTop: 36 }}><Exploded plates={PLATES} top="Allow · verify again · hold · refuse" labels={false} /></div>
         <div style={{ marginTop: 48, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 14 }}>
           {PILLARS.map((p, n) => (
             <div key={p.key} style={{ borderRadius: 20, border: `1px solid ${t.border}`, background: t.bg, padding: 22 }}>
@@ -95,7 +95,7 @@ export default function ActionTrustPage() {
 
       <Band id="behaviour">
         <Heading eyebrow="Behaviour, up close" title={<>A password can be stolen. <span style={{ color: t.text3 }}>A rhythm can't.</span></>}
-          lead="Action Trust learns each person's own way of typing, moving, clicking and scrolling — only from sessions they proved, never what they typed — and follows it as it changes slowly over weeks. A thief has to match how they act today." />
+          lead="Action Trust learns each person's own way of typing, moving, clicking and scrolling — only from sessions they proved or your team marked genuine, never what they typed — and follows it as it changes slowly over weeks. A thief has to match how they act today." />
         <div style={{ marginTop: 32, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 380px), 1fr))", gap: 16 }}>
           <div style={{ borderRadius: 24, border: `1px solid ${t.border}`, background: t.stage, padding: 22 }}>
             <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".08em", color: t.brand, marginBottom: 12 }}>WHO IS TYPING</div>
@@ -104,7 +104,7 @@ export default function ActionTrustPage() {
           <div style={{ borderRadius: 24, border: `1px solid ${t.border}`, background: t.surface, padding: 22 }}>
             <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".08em", color: t.brand, marginBottom: 12 }}>HOW IT CHANGES · PEOPLE SLOWLY, THIEVES SUDDENLY</div>
             <Trajectory now="drop" />
-            <div style={{ marginTop: 6, fontSize: 13, color: t.text3 }}>Eight weeks of one person's typing, and an action typed far slower than her own band. The band moves only after a strong proof, and only a little each week — so a thief can never teach it his habits.</div>
+            <div style={{ marginTop: 6, fontSize: 13, color: t.text3 }}>Eight weeks of one person's typing, and an action typed far slower than her usual way. Her usual way moves only after a strong proof or your team marking an action genuine, and only a little each week — so a thief can never teach it his habits.</div>
           </div>
         </div>
       </Band>

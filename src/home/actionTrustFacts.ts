@@ -7,7 +7,7 @@
 
 export type PillarKey = "identity" | "behaviour" | "context" | "proof" | "intent";
 export type Verdict = "pass" | "doubt" | "fail" | "ask";
-export type Decision = "Allow" | "Verify again" | "Hold" | "Deny";
+export type Decision = "Allow" | "Verify again" | "Hold" | "Refuse";
 
 /** Each signal says whether Action Trust runs it today (`true`) or it is still to come. */
 export const PILLARS: { key: PillarKey; name: string; asks: string; signals: [string, boolean][] }[] = [
@@ -31,7 +31,7 @@ export interface Scenario {
   verdicts: Record<PillarKey, Verdict>;
   decision: Decision;
   reasons: string[];
-  /** Typing speed at the moment of the action, against the person's own band (see the chart). */
+  /** Typing speed at the moment of the action, against the person's usual way (see the chart). */
   now: "inside" | "jump" | "drop" | "slow";
 }
 
@@ -41,15 +41,16 @@ export const SCENARIOS: Scenario[] = [
     story: "Asha changes her payout account from her own laptop, as she has done before.",
     verdicts: { identity: "pass", behaviour: "pass", context: "pass", proof: "pass", intent: "pass" },
     decision: "Allow",
-    reasons: ["Typing within her own band", "Known device, usual city", "A strong, fresh sign-in"],
+    reasons: ["Types the way she usually does", "Known device, usual city", "A strong, fresh sign-in"],
     now: "inside",
   },
   {
     key: "stolen", label: "Stolen password",
     story: "Someone with Asha's password and a SIM-swapped OTP signs in and changes the payout account.",
+    // The engine's answer for these verdicts (rules-4): two pillars against → risk 76 → hold.
     verdicts: { identity: "pass", behaviour: "fail", context: "doubt", proof: "ask", intent: "pass" },
-    decision: "Verify again",
-    reasons: ["Typing far outside her band", "Signed in from a new device today", "Asks for her passkey — an OTP is not enough"],
+    decision: "Hold",
+    reasons: ["Typing far from her usual way", "Signed in from a new device today", "This action always needs her passkey — a person on the team decides"],
     now: "drop",
   },
   {
@@ -64,7 +65,7 @@ export const SCENARIOS: Scenario[] = [
     key: "bot", label: "A bot",
     story: "A script replays Asha's session to add an admin to her organization.",
     verdicts: { identity: "pass", behaviour: "fail", context: "fail", proof: "fail", intent: "fail" },
-    decision: "Deny",
+    decision: "Refuse",
     reasons: ["Inhumanly even input", "A copy of an earlier session", "Input made by a script"],
     now: "jump",
   },
@@ -73,24 +74,24 @@ export const SCENARIOS: Scenario[] = [
 /** India's frauds, and what gives each away — the plan's map, in words. */
 export const FRAUD_MAP: [string, string, string][] = [
   ["Digital arrest and investment scams", "The real person, coached on a call.", "Long pauses, a pasted account number, a live call, a brand-new payee → hold, and a person on your team decides."],
-  ["Screen sharing and remote access", "Someone else drives the screen.", "Machine-like input → deny. Spotting a screen controlled from far away is still to come."],
-  ["SIM swap and stolen OTPs", "The code arrives on the thief's phone.", "A new device, a rhythm that isn't theirs → verify with a passkey, never an OTP."],
-  ["Mule accounts", "Most are used for less than a day.", "A payee added minutes ago, an account only days old → a higher risk, checked again or held."],
+  ["Screen sharing and remote access", "Someone else drives the screen.", "Machine-like input → verify again; with another pillar against too, held or refused. A pointer moved the way remote-control apps relay it counts beside signs of coaching."],
+  ["SIM swap and stolen OTPs", "The code arrives on the thief's phone.", "A new device, a rhythm that isn't theirs → held for a person, or proved with a passkey — never an SMS code."],
+  ["Mule accounts", "Most are used for less than a day.", "A payee added minutes ago → a higher risk, checked again or held. An account only days old is noted beside the answer."],
   ["Stolen passwords", "Credentials match, so the door opens.", "How the person types and moves today — and the device — catch what the password can't."],
 ];
 
 /** Promises — what Action Trust will and won't do (the plan's rules). */
 export const PROMISES: [string, string][] = [
-  ["Behaviour never denies alone", "It can only raise the bar. A deny needs a second pillar to agree."],
+  ["Behaviour alone never holds or refuses", "It can only raise the bar: on its own, at most it asks the person to verify again."],
   ["Timing, never content", "Only timing and movement leave the page. Never what was typed, never the screen."],
-  ["A person stays in the loop", "Every hold can be reviewed by a human, with the reasons in words."],
+  ["A person stays in the loop", "Every hold of an acted-on action waits for a person on your team, with the reasons in words."],
   ["Data stays in India", "With DPDP consent first, deletion on request — and children are never profiled."],
 ];
 
 /** What Aiveth gives — grouped by who gets it (the plan's list, in short). */
 export const GIVES: { who: string; items: string[] }[] = [
-  { who: "Your app", items: ["One answer: go ahead, check again, wait or stop", "A risk score from 0 to 100, and how sure it is", "The reasons, in codes and in plain words", "The next step, ready to show", "A receipt for every allowed action"] },
+  { who: "Your app", items: ["One answer: go ahead, verify again, wait or refuse", "A risk score from 0 to 100, and how sure it is", "The reasons, in codes and in plain words", "The next step, ready to show", "A receipt for every allowed action"] },
   { who: "Your customers", items: ["Nothing extra when all is normal", "A clear step when something looks wrong", "A person, not a machine, decides when it waits", "Consent first, and the right to withdraw"] },
-  { who: "Your team", items: ["A list of risky actions and their rules", "Every check, live, with its reasons", "A queue for actions that wait", "A trial run: what would have happened, before switching on"] },
+  { who: "Your team", items: ["A list of risky actions and their rules", "Every check, as it happens, with its reasons", "A queue for actions that wait", "Watch only first: what would have happened, before it acts"] },
   { who: "Your auditors", items: ["Receipts that can't be faked or changed", "Every decision in the activity log", "Consent records", "An explanation for every decision"] },
 ];

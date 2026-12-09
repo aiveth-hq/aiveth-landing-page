@@ -138,7 +138,7 @@ export const RISKS: Risk[] = [
     detail:
       "Of the 23,953 bank fraud cases of ₹1 lakh and above in 2024-25, 13,516 were card and internet frauds — the largest kind by number, the RBI's annual report says.",
     aiveth:
-      "These frauds happen after a genuine sign-in. Action Trust asks before the payment or the change, and an action can require a passkey tied to it — never only an OTP.",
+      "These frauds happen after a genuine sign-in. Action Trust asks before the payment or the change, and an action can require a passkey tied to it — never only an SMS code.",
     source: "Reserve Bank of India, Annual Report 2024-25",
     url: "https://www.rbi.org.in/Scripts/AnnualReportMainDisplay.aspx",
     checked: CHECKED_FRAUD,

@@ -3,7 +3,7 @@ import { mono, t } from "@/site/theme";
 import type { Decision, Scenario, Verdict } from "./actionTrustFacts";
 
 /* Action Trust's shared words and colours (each verdict, each decision), and the Trajectory chart —
- * her typing speed over eight weeks inside her own band, and where this action falls, the odd
+ * her typing speed over eight weeks inside her usual way, and where this action falls, the odd
  * point marked by shape and words, not colour alone. An illustration, not measured results. */
 
 type Tone = "green" | "amber" | "danger" | "brand";
@@ -15,7 +15,7 @@ export const VERDICT: Record<Verdict, { word: string; tone: Tone; dash: string }
   fail: { word: "Doesn't fit", tone: "danger", dash: "2 5" },
   ask: { word: "Asks for proof", tone: "brand", dash: "10 4 2 4" },
 };
-export const DECISION_TONE: Record<Decision, Tone> = { Allow: "green", "Verify again": "brand", Hold: "amber", Deny: "danger" };
+export const DECISION_TONE: Record<Decision, Tone> = { Allow: "green", "Verify again": "brand", Hold: "amber", Refuse: "danger" };
 
 const label: CSSProperties = { fontFamily: mono, fontSize: 10.5, letterSpacing: ".08em", color: t.text3 };
 
@@ -36,7 +36,7 @@ export function Trajectory({ now }: { now: Scenario["now"] }) {
   const odd = now !== "inside";
   const line = WEEKS.map((w, i) => `${i ? "L" : "M"}${x(i)},${y(w)}`).join(" ");
   const pts = [...WEEKS, v];
-  const word = { inside: "Inside her band", drop: "Far below her band", slow: "Far below, with long pauses", jump: "Far above — inhumanly fast" }[now];
+  const word = { inside: "Within her usual way", drop: "Far below her usual way", slow: "Far below, with long pauses", jump: "Far above — inhumanly fast" }[now];
   return (
     <div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12 }}>
@@ -83,7 +83,7 @@ export function Trajectory({ now }: { now: Scenario["now"] }) {
         )}
       </svg>
       <div style={{ display: "flex", gap: 16, flexWrap: "wrap", fontSize: 12, color: t.text3 }}>
-        <span><span style={{ display: "inline-block", width: 14, height: 8, borderRadius: 2, background: t.brandSoft, border: `1px solid ${t.brandLine}`, marginRight: 6 }} />Her own band — it widens and rises slowly</span>
+        <span><span style={{ display: "inline-block", width: 14, height: 8, borderRadius: 2, background: t.brandSoft, border: `1px solid ${t.brandLine}`, marginRight: 6 }} />Her usual way — it widens and rises slowly</span>
         <span>▲ an action that doesn't fit</span>
       </div>
     </div>

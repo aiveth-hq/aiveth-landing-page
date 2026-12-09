@@ -6,7 +6,7 @@ import { Heading, wrap } from "@/site/ui";
 const STEPS: { title: string; text: string; code: string }[] = [
   { title: "People sign in", text: "With Aiveth — passkeys, two-step, single sign-on — or with the login you already have.", code: "Login with Aiveth  ·  or your own" },
   { title: "Your server asks before a risky action", text: "A payout change, a transfer, a new admin: one call asks Aiveth whether it's safe.", code: "aiveth.actions.check({ action })" },
-  { title: "Act on the answer", text: "Allow, verify again, hold or deny, with the reasons in words — and a signed receipt when it goes ahead.", code: "allow · verify_again · hold · deny" },
+  { title: "Act on the answer", text: "Allow, verify again, hold or refuse, with the reasons in words — and a signed receipt when it goes ahead.", code: "allow · verify_again · hold · deny" },
 ];
 
 export default function ThreeSteps() {

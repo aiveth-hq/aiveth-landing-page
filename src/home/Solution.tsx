@@ -10,7 +10,7 @@ const ANSWERS: { gap: string; name: string; asks: string; points: string[]; to: 
   { gap: "01 · At the door", name: "Sign-in and access", asks: "Who is this, and what may they do?", to: "/#product",
     points: ["Passkeys, two-step and breached-password checks", "Single sign-on, SCIM, roles and fine-grained permissions", "AI agents that act for a person, within limits you set"] },
   { gap: "02 · After the door", name: "Action Trust", asks: "Is this action safe, right now?", to: "/action-trust",
-    points: ["One check before each risky action", "Identity, behaviour, context, proof and intent weighed together", "Allow, verify again, hold or deny — with the reasons"] },
+    points: ["One check before each risky action", "Identity, behaviour, context, proof and intent weighed together", "Allow, verify again, hold or refuse — with the reasons"] },
   { gap: "03 · The law", name: "Consent and records", asks: "Can you prove it?", to: "/dpdp",
     points: ["DPDP consent with a signed receipt", "An activity log kept a year, with a CERT-In export", "Production data stored and processed in India"] },
 ];
