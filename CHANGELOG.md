@@ -5,6 +5,13 @@ All notable changes to aiveth-landing-page. Format: [Keep a Changelog](https://k
 ## [Unreleased]
 
 ### Added
+- 2026-12-09 — Integrations is a directory, not a wall of tiles: search, one chip per group (a group's
+  address, e.g. `/integrations#sso`, opens it filtered), the four open standards in a band, and each
+  group as a list whose rows say what you get, which standard it uses and link to its guide. Logos stay
+  unchanged on one white plate size; Google, Microsoft and Truecaller only as sign-in buttons; every
+  other name beside a neutral icon. Added what was live but missing: Apple, Discord, X, LinkedIn, GitLab
+  and Slack (your own app), Google One Tap, security signals, webhooks, the CLI, the MCP server, and
+  Action Trust on an existing Auth0, Okta or OpenID Connect login. The list is `src/lib/integrations.ts`.
 - 2026-12-08 — a new hero: the promise on the left ("Know who's acting. Not just who signed in.", all
   of Aiveth or Action Trust alone), and on the right Action Trust checking a risky action live — each
   pillar answers in turn, the decision flips onto a split-flap board, four scenarios to pick from

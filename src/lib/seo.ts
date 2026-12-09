@@ -36,7 +36,7 @@ export const SEO_TERMS: PageSEO = {
   description: "The terms for using Aiveth.",
 };
 export const SEO_404: PageSEO = { title: "Page not found · Aiveth", description: "This page does not exist." };
-export const SEO_INTEGRATIONS: PageSEO = { title: "Integrations · Aiveth", description: "Okta, Microsoft Entra ID, Google Workspace, Datadog, Splunk, Node.js, Python, React, Next.js and every OpenID Connect, SAML and SCIM tool." };
+export const SEO_INTEGRATIONS: PageSEO = { title: "Integrations · Aiveth", description: "Okta, Microsoft Entra ID, Google Workspace, passkeys, WhatsApp codes, Datadog, Splunk, Node.js, Python, React, Next.js, MCP — and any OpenID Connect, SAML or SCIM tool." };
 export const SEO_DEVELOPERS: PageSEO = { title: "Developers · Aiveth", description: "OpenID Connect, signed tokens for your own API, an admin API, webhooks and SDKs for Node, Python, React and Next.js — and docs for every step." };
 export const SEO_ABOUT: PageSEO = { title: "About · Aiveth", description: "Why we built Aiveth, and what we will not compromise on." };
 export const SEO_CONTACT_SALES: PageSEO = { title: "Talk to sales · Aiveth", description: "Tell us what your organization needs from Pro, Business or Enterprise, and we reply by email." };

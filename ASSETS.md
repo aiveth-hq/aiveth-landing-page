@@ -12,14 +12,14 @@ home page's drawing of the sign-in card; no endorsement is implied.
 
 All logos are trademarks of their owners.
 
-## Integrations page (`src/pages/Integrations.tsx`)
+## Integrations page (`src/pages/Integrations.tsx`, list in `src/lib/integrations.ts`)
 
 Logos only where the owner's rules allow naming an integration on a page like this (per the console's
 `ASSETS.md`): Okta (Terms of Use for Okta Content), GitHub (permitted logo, black, unchanged), Datadog
 (guidelines followed: unchanged, on white), Node.js (OpenJS trademark policy), Python (PSF: encouraged to
 show a project uses Python), React (as provided), OpenID wordmark (no published policy; the separate
-"OpenID Certified" mark is NOT used), Firebase (unchanged, not misleading). Each shown unchanged on a
-white tile.
+"OpenID Certified" mark is NOT used), Firebase (unchanged, not misleading). Each shown unchanged on
+one white plate size, in both themes.
 
 Google, Microsoft and Truecaller appear ONLY as sign-in buttons, with the words their rules ask for
 ("Sign in with Google", "Sign in with Microsoft", "Continue with Truecaller"; the home page's card says
