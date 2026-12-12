@@ -51,7 +51,7 @@ export default function ActionTrustPage() {
               <span style={{ backgroundImage: t.grad, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>Behaviour doesn't.</span>
             </h1>
             <p style={{ margin: "22px 0 0", maxWidth: 680, fontSize: "clamp(17px, 1.4vw, 19px)", color: t.text2 }}>
-              Most fraud in India doesn't break in — it signs in. A stolen password, a swapped SIM, or the real person coached on a call all pass the usual checks. Action Trust looks at the moment of the action itself, and asks two questions: is this the same person, and are they acting freely?
+              A stolen password that exports your customers' data, an AI agent that goes further than it was asked, the real person coached on a call: all pass the usual checks. Action Trust looks at the moment of the action itself, and asks two questions: is this the same person, and are they acting freely?
             </p>
             <div style={{ marginTop: 30, display: "flex", gap: 12, flexWrap: "wrap" }}>
               <Magnetic><Button href={EARLY_ACCESS} big>Request early access</Button></Magnetic>
@@ -141,7 +141,7 @@ export default function ActionTrustPage() {
         <div style={{ marginTop: 36, borderRadius: 24, border: `1px solid ${t.border}`, background: t.bg, padding: "clamp(22px, 3vw, 36px)", display: "flex", gap: 20, flexWrap: "wrap", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ maxWidth: 620 }}>
             <div style={{ fontSize: 20, fontWeight: 600, letterSpacing: "-0.015em" }}>Building it with a few founding partners.</div>
-            <div style={{ marginTop: 6, color: t.text2 }}>If your organization moves money, pays claims or changes bank details online, tell us about your risky actions — we'll shape Action Trust around them.</div>
+            <div style={{ marginTop: 6, color: t.text2 }}>If your app exports data, hands out admin rights or API keys, lets AI agents act for people, or moves money, tell us about your risky actions — we'll shape Action Trust around them.</div>
           </div>
           <Button href={EARLY_ACCESS}>Request early access</Button>
         </div>

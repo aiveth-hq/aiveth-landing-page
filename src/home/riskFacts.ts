@@ -30,6 +30,7 @@ export interface Risk {
 
 const CHECKED = "2026-12-06";
 const CHECKED_FRAUD = "2026-12-08";
+const CHECKED_ACTIONS = "2026-12-12";
 
 export const RISKS: Risk[] = [
   {
@@ -114,6 +115,34 @@ export const RISKS: Risk[] = [
     source: "Gartner press release, 18 March 2025",
     url: "https://www.gartner.com/en/newsroom/press-releases/2025-03-18-gartner-predicts-ai-agents-will-reduce-the-time-it-takes-to-exploit-account-exposures-by-50-percent-by-2027",
     checked: CHECKED,
+    tone: "members",
+  },
+  {
+    key: "data-theft",
+    short: "Google Cloud · H1 2026",
+    stat: "73%",
+    title: "of cloud-related incidents targeted data, through genuine access",
+    detail:
+      "In the cases Mandiant worked on in the second half of 2025, attackers went after data in 73% of cloud-related incidents, mostly through compromised but legitimate access. Identity issues gave the first way in for 83% of incidents in major cloud and SaaS environments.",
+    aiveth:
+      "Action Trust checks the export itself: how the person types and moves, the country, the pace against their own busiest hour — and can ask for a passkey or hold it for a person on your team.",
+    source: "Google Cloud, Cloud Threat Horizons Report H1 2026",
+    url: "https://services.google.com/fh/files/misc/cloud_threat_horizons_report_h12026.pdf",
+    checked: CHECKED_ACTIONS,
+    tone: "danger",
+  },
+  {
+    key: "agent-scope",
+    short: "CSA · 2026",
+    stat: "53%",
+    title: "of organizations have had AI agents exceed their permissions",
+    detail:
+      "The Cloud Security Alliance surveyed 445 IT and security professionals in September and November 2025. 53% of organizations had seen AI agents go beyond what they were meant to do. The study was commissioned by Zenity.",
+    aiveth:
+      "You say what an agent may do with each action: never, only with the person's yes, or allowed. The check verifies the agent and who it acts for before the action runs.",
+    source: "Cloud Security Alliance, “Enterprise AI Security Starts with AI Agents” (April 2026)",
+    url: "https://cloudsecurityalliance.org/press-releases/2026/04/16/more-than-half-of-organizations-experience-ai-agent-scope-violations-cloud-security-alliance-study-finds",
+    checked: CHECKED_ACTIONS,
     tone: "members",
   },
   {

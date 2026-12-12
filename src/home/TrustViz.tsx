@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import { mono, t } from "@/site/theme";
-import type { Decision, Scenario, Verdict } from "./actionTrustFacts";
+import type { Decision, Verdict } from "./actionTrustFacts";
 
 /* Action Trust's shared words and colours (each verdict, each decision), and the Trajectory chart —
  * her typing speed over eight weeks inside her usual way, and where this action falls, the odd
@@ -13,7 +13,8 @@ export const VERDICT: Record<Verdict, { word: string; tone: Tone; dash: string }
   pass: { word: "Fits", tone: "green", dash: "" },
   doubt: { word: "Doubt", tone: "amber", dash: "7 5" },
   fail: { word: "Doesn't fit", tone: "danger", dash: "2 5" },
-  ask: { word: "Asks for proof", tone: "brand", dash: "10 4 2 4" },
+  ask: { word: "Asks first", tone: "brand", dash: "10 4 2 4" },
+  skip: { word: "Not needed", tone: "green", dash: "" },
 };
 export const DECISION_TONE: Record<Decision, Tone> = { Allow: "green", "Verify again": "brand", Hold: "amber", Refuse: "danger" };
 
@@ -22,9 +23,11 @@ const label: CSSProperties = { fontFamily: mono, fontSize: 10.5, letterSpacing: 
 /* ── 2. Trajectory ─────────────────────────────────────────────────────────────────────── */
 
 const WEEKS = [38, 39.5, 41, 40.5, 43, 44, 46, 47]; // words a minute, slowly rising as she learns
-const NOW_WPM: Record<Scenario["now"], number> = { inside: 48.5, drop: 26, slow: 21, jump: 92 };
+/** Where the action falls against her usual way. */
+type Now = "inside" | "jump" | "drop" | "slow";
+const NOW_WPM: Record<Now, number> = { inside: 48.5, drop: 26, slow: 21, jump: 92 };
 
-export function Trajectory({ now }: { now: Scenario["now"] }) {
+export function Trajectory({ now }: { now: Now }) {
   const [focus, setFocus] = useState<number | null>(null);
   const W = 620, H = 230, L = 44, R = 16, T = 18, B = 34;
   const x = (i: number) => L + (i * (W - L - R)) / 8;

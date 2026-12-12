@@ -5,7 +5,7 @@ import { Check, Heading, wrap } from "@/site/ui";
 
 /** The answer to each gap in the Problem section, in the same order: sign-in and access (the door),
  *  Action Trust (after the door), consent and records (the law) — one service. Then one answer seen
- *  side by side: the same payout change without and with Action Trust. Every line is in the product. */
+ *  side by side: the same data export without and with Action Trust. Every line is in the product. */
 const ANSWERS: { gap: string; name: string; asks: string; points: string[]; to: string }[] = [
   { gap: "01 · At the door", name: "Sign-in and access", asks: "Who is this, and what may they do?", to: "/#product",
     points: ["Passkeys, two-step and breached-password checks", "Single sign-on, SCIM, roles and fine-grained permissions", "AI agents that act for a person, within limits you set"] },
@@ -40,12 +40,12 @@ export default function Solution() {
           ))}
         </div>
         <div style={{ marginTop: "clamp(40px, 5vw, 64px)" }}>
-          <Heading center eyebrow="One answer, side by side" title={<>The same payout change, <span style={{ color: t.text3 }}>with one question first.</span></>}
+          <Heading center eyebrow="One answer, side by side" title={<>The same data export, <span style={{ color: t.text3 }}>with one question first.</span></>}
             lead="Before the risky action runs, your server asks Aiveth: is this safe? Drag across to compare." />
           <div style={{ marginTop: 28 }}>
             <BeforeAfter beforeLabel="Sign-in only" afterLabel="With Action Trust"
-              before={flow([["Password and OTP: correct", "ok"], ["Payout account changed", "plain"], ["Money leaves for a mule account", "bad"]])}
-              after={flow([["Password and OTP: correct", "ok"], ["Action Trust asks: is this safe? Pasted account, a live call, a new payee", "warn"], ["Held — a person on your team decides", "ok"]])} />
+              before={flow([["Password and OTP: correct", "ok"], ["Every customer record exported", "plain"], ["The data is gone, and nobody noticed", "bad"]])}
+              after={flow([["Password and OTP: correct", "ok"], ["Action Trust asks: is this safe? A new country, typing that isn't hers", "warn"], ["Held — a person on your team decides", "ok"]])} />
           </div>
         </div>
       </div>

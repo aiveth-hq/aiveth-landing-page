@@ -16,7 +16,7 @@ export interface PageSEO {
 export const SEO_HOME: PageSEO = {
   title: "Aiveth · Action-aware identity. Know who's acting, not just who signed in.",
   description:
-    "Action-aware identity for your apps and your people: passkeys, two-step, single sign-on, roles, AI agent access and DPDP consent today — and Action Trust, in early access, to check every risky action after sign-in.",
+    "Action-aware identity for your apps and your people: passkeys, two-step, single sign-on, roles, AI agent access and DPDP consent today — and Action Trust, in early access, to check every risky action after sign-in, from a data export to an AI agent's change.",
   keywords: "authentication, sign-in, single sign-on, SSO, SCIM, passkeys, OIDC, DPDP consent, identity, access control, India",
 };
 export const SEO_PRICING: PageSEO = {
@@ -45,4 +45,4 @@ export const SEO_DPA: PageSEO = { title: "Data processing agreement · Aiveth", 
 export const SEO_SUBPROCESSORS: PageSEO = { title: "Sub-processors · Aiveth", description: "The service providers that help us run Aiveth." };
 export const SEO_DPDP: PageSEO = { title: "DPDP Act compliance for sign-in · Aiveth", description: "India's Digital Personal Data Protection Act and Rules, built into sign-in: consent, people's rights, children's consent, erasure and breach notices — with the dates that matter." };
 export const SEO_AI_AGENTS: PageSEO = { title: "Sign-in for AI agents · Aiveth", description: "Short-lived tokens that say who an AI agent acts for, limits you set, a person's approval before an action that matters, and an MCP server for your coding agent." };
-export const SEO_ACTION_TRUST: PageSEO = { title: "Action Trust · Aiveth", description: "Credentials match; behaviour doesn't. Before every risky action, five pillars — identity, behaviour, context, proof and intent — and one decision. Built for India. Early access." };
+export const SEO_ACTION_TRUST: PageSEO = { title: "Action Trust · Aiveth", description: "Before a data export, a new admin, an AI agent's action or a payout: five pillars — identity, behaviour, context, proof and intent — and one decision. Built for India. Early access." };

@@ -9,7 +9,7 @@ const EVERY_MS = 6500;
 const STEP_MS = 260;
 
 /** The hero's product view: one risky action, checked live — each pillar answers in turn, then
- *  the decision flips onto the board. It turns through the four scenarios until someone picks one.
+ *  the decision flips onto the board. It turns through the scenarios until someone picks one.
  *  At rest (and before scripts run) every answer is already shown. Sample data, labelled. */
 export default function LiveCheck() {
   const [i, setI] = useState(0);
@@ -48,7 +48,7 @@ export default function LiveCheck() {
 
       <div style={{ position: "relative", marginTop: 14, borderRadius: 18, background: t.glass, border: `1px solid ${t.glassLine}`, backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", padding: "12px 14px" }}>
         <div style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: ".08em", color: t.text3 }}>RISKY ACTION</div>
-        <div style={{ marginTop: 4, fontWeight: 600 }}>Change payout account to ••6614</div>
+        <div style={{ marginTop: 4, fontWeight: 600 }}>{s.action}</div>
         <div key={s.key} className="gc-row-in" style={{ marginTop: 2, fontSize: 13.5, color: t.text2 }}>{s.story}</div>
       </div>
 

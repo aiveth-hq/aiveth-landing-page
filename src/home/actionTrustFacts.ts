@@ -6,14 +6,14 @@
  */
 
 export type PillarKey = "identity" | "behaviour" | "context" | "proof" | "intent";
-export type Verdict = "pass" | "doubt" | "fail" | "ask";
+export type Verdict = "pass" | "doubt" | "fail" | "ask" | "skip";
 export type Decision = "Allow" | "Verify again" | "Hold" | "Refuse";
 
 /** Each signal says whether Action Trust runs it today (`true`) or it is still to come. */
 export const PILLARS: { key: PillarKey; name: string; asks: string; signals: [string, boolean][] }[] = [
   { key: "identity", name: "Identity", asks: "Who signed in?", signals: [["Passkey", true], ["Two-step", true], ["How strong and how fresh the session is", true], ["Your own login's token", true]] },
   { key: "behaviour", name: "Behaviour", asks: "Do they act like themselves, now?", signals: [["Typing rhythm, key by key", true], ["Mouse, clicks and scrolling", true], ["Hesitation", true], ["Pasted or typed", true], ["Familiarity", true], ["How their habits change over weeks", true]] },
-  { key: "context", name: "Context", asks: "Does this moment fit them?", signals: [["Known device", true], ["Place and impossible travel", true], ["A new payee", true], ["A live call", true], ["A shared screen", false]] },
+  { key: "context", name: "Context", asks: "Does this moment fit them?", signals: [["Known device", true], ["A new country, or too far too soon", true], ["A device clock that fits the place", true], ["Tor and cloud servers", true], ["Far more actions than their busiest hour", true], ["An amount far above their usual", true], ["A new payee", true], ["A live call", true], ["A shared screen", false]] },
   { key: "proof", name: "Proof", asks: "Can they show what only they hold?", signals: [["A passkey, tied to this one action", true], ["A two-step code", true], ["A step-up on your own login", true], ["A call-back", false]] },
   { key: "intent", name: "Intent", asks: "Who is asking, and for whom?", signals: [["Who asked: a person, your server or an AI agent", true], ["A verified AI agent acting for this person", true]] },
 ];
@@ -27,47 +27,51 @@ export function status(signals: [string, boolean][]): "today" | "partly" | "comi
 export interface Scenario {
   key: string;
   label: string;
+  /** The risky action being checked. */
+  action: string;
   story: string;
   verdicts: Record<PillarKey, Verdict>;
   decision: Decision;
   reasons: string[];
-  /** Typing speed at the moment of the action, against the person's usual way (see the chart). */
-  now: "inside" | "jump" | "drop" | "slow";
 }
 
+/** SaaS and AI-agent actions first, one payment (founder 2026-12-12: Action Trust isn't only for
+ *  payments). Each decision is the engine's own answer for these verdicts (rules-8, usual levels). */
 export const SCENARIOS: Scenario[] = [
   {
-    key: "owner", label: "The real person",
-    story: "Asha changes her payout account from her own laptop, as she has done before.",
-    verdicts: { identity: "pass", behaviour: "pass", context: "pass", proof: "pass", intent: "pass" },
-    decision: "Allow",
-    reasons: ["Types the way she usually does", "Known device, usual city", "A strong, fresh sign-in"],
-    now: "inside",
+    key: "owner", label: "The real person", action: "Export the customer list",
+    story: "Asha exports her team's customer list from her own laptop, as she does every month.",
+    verdicts: { identity: "pass", behaviour: "pass", context: "pass", proof: "skip", intent: "pass" },
+    decision: "Allow", // risk 5
+    reasons: ["Types the way she usually does", "Known device, usual place", "A strong, fresh sign-in"],
   },
   {
-    key: "stolen", label: "Stolen password",
-    story: "Someone with Asha's password and a SIM-swapped OTP signs in and changes the payout account.",
-    // The engine's answer for these verdicts (rules-4): two pillars against → risk 76 → hold.
+    key: "stolen", label: "Stolen password", action: "Make someone an admin",
+    story: "Someone with Asha's password signs in and gives a new account admin rights.",
     verdicts: { identity: "pass", behaviour: "fail", context: "doubt", proof: "ask", intent: "pass" },
-    decision: "Hold",
-    reasons: ["Typing far from her usual way", "Signed in from a new device today", "This action always needs her passkey — a person on the team decides"],
-    now: "drop",
+    decision: "Hold", // risk 76
+    reasons: ["Typing far from her usual way", "The first time from this country", "Making an admin asks for her passkey"],
   },
   {
-    key: "coached", label: "Coached on a call",
-    story: "Asha herself sends money to a new account while a caller tells her what to type.",
-    verdicts: { identity: "pass", behaviour: "doubt", context: "fail", proof: "pass", intent: "doubt" },
-    decision: "Hold",
-    reasons: ["Long pauses, account number pasted", "A live call during the action", "First transfer to a payee made minutes ago"],
-    now: "slow",
+    key: "agent", label: "An AI agent", action: "Delete 2,400 records",
+    story: "An AI agent working for Asha starts a bulk delete she hasn't approved.",
+    verdicts: { identity: "pass", behaviour: "skip", context: "pass", proof: "skip", intent: "ask" },
+    decision: "Verify again", // with_approval, no yes yet
+    reasons: ["An AI agent may do this only with her yes", "A verified agent, acting for Asha"],
   },
   {
-    key: "bot", label: "A bot",
-    story: "A script replays Asha's session to add an admin to her organization.",
-    verdicts: { identity: "pass", behaviour: "fail", context: "fail", proof: "fail", intent: "fail" },
-    decision: "Refuse",
-    reasons: ["Inhumanly even input", "A copy of an earlier session", "Input made by a script"],
-    now: "jump",
+    key: "coached", label: "Coached on a call", action: "Change the payout account",
+    story: "Asha herself changes where her money is paid while a caller tells her what to type.",
+    verdicts: { identity: "pass", behaviour: "doubt", context: "fail", proof: "pass", intent: "pass" },
+    decision: "Hold", // coaching with a live call
+    reasons: ["Long pauses, account number pasted", "A live call during the action", "A payee added minutes ago"],
+  },
+  {
+    key: "bot", label: "A bot", action: "Create an API key",
+    story: "A script replays Asha's session through Tor, again and again, to make itself a key.",
+    verdicts: { identity: "pass", behaviour: "fail", context: "fail", proof: "ask", intent: "pass" },
+    decision: "Refuse", // risk 86
+    reasons: ["A copy of an earlier session", "Far more tries in an hour than ever", "Comes through Tor"],
   },
 ];
 

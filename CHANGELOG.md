@@ -4,6 +4,14 @@ All notable changes to aiveth-landing-page. Format: [Keep a Changelog](https://k
 
 ## [Unreleased]
 
+### Changed
+- 2026-12-12 — Action Trust shown on SaaS and AI-agent actions first, payments as one example (founder:
+  first customers are SaaS and AI-agent apps, then fintech). The hero's live check names the action each
+  time and gains "An AI agent"; the spotlight, before / after, three steps and code sample use a data
+  export; "After the door" opens with Google Cloud's 73% and the Cloud Security Alliance's 53%; a new
+  question, "Is Action Trust only for payments?". The context pillar lists its new signals. Each demo
+  decision is the engine's own answer for its verdicts.
+
 ### Added
 - 2026-12-09 — Integrations is a directory, not a wall of tiles: search, one chip per group (a group's
   address, e.g. `/integrations#sso`, opens it filtered), the four open standards in a band, and each

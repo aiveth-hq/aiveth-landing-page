@@ -70,7 +70,7 @@ const TAB_LABELS = ["Product teams", "Your own people", "AI agents"];
 
 const USES: [string, string, string, string[]][] = [
   ["For teams building a product", "Sign-in for your customers' users, a workspace for each of your customers with its own members and roles, and single sign-on and user sync for the enterprises that ask for it.", "B2B and consumer apps",
-    ["Sign-in on your own page, or Aiveth's in your look", "A workspace per customer, with its own roles", "Single sign-on and SCIM for your enterprise customers", "API keys your users make for your API"]],
+    ["Sign-in on your own page, or Aiveth's in your look", "A workspace per customer, with its own roles", "Single sign-on and SCIM for your enterprise customers", "API keys your users make for your API", "Action Trust before an export, a new admin or an API key"]],
   ["For your own people", "One sign-in for your staff's apps, roles from your directory, and the activity log your auditors want.", "Workforce sign-in",
     ["Single sign-on with Okta, Microsoft Entra ID or Google Workspace", "Roles from your directory groups", "Access requests and access reviews", "An activity log kept one year, with a CERT-In export"]],
   ["For AI agents", "Let agents act for a person with short-lived tokens, limits you set, and a person's yes before anything that matters.", "Agents and MCP servers",

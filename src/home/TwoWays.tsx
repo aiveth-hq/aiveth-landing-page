@@ -13,9 +13,9 @@ const ALONE = ["Keep Auth0, Okta or your own login — Aiveth checks your login'
   "Plug out any time — stop calling it, nothing else changes"];
 
 const CODE = `const answer = await aiveth.actions.check({
-  action: 'change_payout_account',
+  action: 'data_export',
   subjectToken: tokenFromYourLogin,   // Auth0, Okta, your own
-  resource: { account: '••6614' },
+  resource: { export_kind: 'all_customers' },
 });
 // answer.decision: allow | verify_again | hold | deny`;
 
