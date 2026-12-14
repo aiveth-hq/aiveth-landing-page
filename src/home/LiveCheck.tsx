@@ -74,7 +74,7 @@ export default function LiveCheck() {
 
       <div style={{ position: "relative", marginTop: 14, display: "flex", gap: 14, alignItems: "center", justifyContent: "space-between", flexWrap: "wrap" }}>
         <SplitFlap items={board} at={i} list={false} small />
-        <div aria-live="polite" style={{ fontSize: 13, color: t.text2, maxWidth: 220, opacity: done ? 1 : 0.55, transition: "opacity .3s" }}>{s.reasons[0]}</div>
+        <div aria-live="polite" style={{ fontSize: 13, color: t.text2, maxWidth: 220, opacity: done ? 1 : 0.85, transition: "opacity .3s" }}>{s.reasons[0]}</div>
       </div>
 
       <div role="tablist" aria-label="Who is acting" style={{ position: "relative", marginTop: 14, display: "flex", gap: 4, flexWrap: "wrap" }}>

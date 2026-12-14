@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode, type SelectHTMLAttributes } from "react";
 import { useSearchParams } from "react-router-dom";
 import SEOHead from "@/components/SEOHead";
 import { CONTACT_EMAIL, SALES_API, TURNSTILE_SITE_KEY } from "@/lib/links";
@@ -48,17 +48,38 @@ function useTurnstile(onToken: (token: string) => void) {
   return { box, reset: () => { if (widget.current) window.turnstile?.reset(widget.current); } };
 }
 
-const field: CSSProperties = { display: "grid", gap: 6, fontSize: 14, fontWeight: 500 };
+type Checked = "name" | "email" | "organization" | "size";
+const EMAIL = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
+/** What is wrong with a field, in a sentence, or "". */
+function wrongWith(key: Checked, value: string): string {
+  const v = value.trim();
+  if (key === "email") return EMAIL.test(v) ? "" : v ? "An email address, like name@yourcompany.com." : "We need an email address to reply to.";
+  if (v) return "";
+  return { name: "Please tell us your name.", organization: "Please tell us your organization's name.", size: "Choose the closest one." }[key];
+}
+/** Mailboxes that say nothing of where a person works. */
+const PERSONAL = /^(gmail|googlemail|yahoo|outlook|hotmail|live|msn|icloud|me|mac|aol|proton|protonmail|pm|zoho|zohomail|rediffmail|gmx|mail|yandex|fastmail|tutanota|hey)$/;
+/** A first guess at the organization from a work address ("asha@acme-labs.in" → "Acme Labs"); the
+ *  visitor changes it as they like. */
+export function organizationOf(email: string): string {
+  if (!EMAIL.test(email.trim())) return "";
+  const parts = email.trim().split("@")[1].toLowerCase().split(".");
+  const second = parts.length > 2 && /^(co|com|org|net|gov|ac|edu|gen|ind|firm)$/.test(parts[parts.length - 2]);
+  const own = parts[parts.length - (second ? 3 : 2)] ?? "";
+  return PERSONAL.test(own) ? "" : own.split("-").filter(Boolean).map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+}
+
+const field: CSSProperties = { display: "grid", alignContent: "start", gap: 6, fontSize: 14, fontWeight: 500 };
 const input: CSSProperties = {
   width: "100%", minHeight: 44, padding: "10px 14px", borderRadius: 12, border: `1px solid ${t.border}`,
   background: t.bg, color: t.text, fontSize: 16, fontFamily: "inherit", fontWeight: 400, boxSizing: "border-box",
 };
 
 /** A native select without the browser's own arrow (it sat on the edge): our chevron, room for it. */
-function Select({ value, onChange, required, children }: { value: string; onChange: (e: { target: { value: string } }) => void; required?: boolean; children: ReactNode }) {
+function Select({ value, onChange, required, more, children }: { more?: SelectHTMLAttributes<HTMLSelectElement>; value: string; onChange: (e: { target: { value: string } }) => void; required?: boolean; children: ReactNode }) {
   return (
     <span style={{ position: "relative", display: "block" }}>
-      <select style={{ ...input, appearance: "none", WebkitAppearance: "none", MozAppearance: "none", paddingRight: 44, cursor: "pointer", color: value ? t.text : t.text3 }}
+      <select {...more} style={{ ...input, ...more?.style, appearance: "none", WebkitAppearance: "none", MozAppearance: "none", paddingRight: 44, cursor: "pointer", color: value ? t.text : t.text3 }}
         required={required} value={value} onChange={onChange}>
         {children}
       </select>
@@ -81,8 +102,31 @@ export default function ContactSales() {
   const bot = useTurnstile(onToken);
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
+  // A mistake is said when a field is left, never while it is typed; its words go the moment it is right.
+  const [left, setLeft] = useState<Partial<Record<Checked, boolean>>>({});
+  const wrong = (k: Checked) => (left[k] ? wrongWith(k, form[k]) : "");
+  const guess = useRef("");
+  const leave = (k: Checked) => () => {
+    if (form[k].trim()) setLeft((l) => ({ ...l, [k]: true }));
+    if (k === "email") {
+      // the guess follows a corrected address, and never replaces what the visitor wrote
+      const last = guess.current;
+      guess.current = organizationOf(form.email);
+      setForm((f) => (!f.organization.trim() || f.organization === last ? { ...f, organization: guess.current } : f));
+    }
+  };
+  const said = (k: Checked) => wrong(k) && <span id={`cs-${k}-wrong`} role="alert" style={{ fontSize: 13, fontWeight: 400, color: t.danger }}>{wrong(k)}</span>;
+  const checked = (k: Checked) => ({ id: `cs-${k}`, "aria-invalid": wrong(k) ? true : undefined, "aria-describedby": wrong(k) ? `cs-${k}-wrong` : undefined, onBlur: leave(k),
+    style: { ...input, ...(wrong(k) ? { borderColor: t.danger } : {}) } });
+
   const send = async (e: FormEvent) => {
     e.preventDefault();
+    const first = (["name", "email", "organization", "size"] as Checked[]).find((k) => wrongWith(k, form[k]));
+    if (first) {
+      setLeft({ name: true, email: true, organization: true, size: true });
+      document.getElementById(`cs-${first}`)?.focus();
+      return;
+    }
     setState({ kind: "sending" });
     try {
       const res = await fetch(SALES_API, {
@@ -114,22 +158,22 @@ export default function ContactSales() {
           </div>
           <div style={{ borderRadius: 24, border: `1px solid ${t.border}`, background: t.surface, padding: "clamp(20px, 3vw, 32px)", boxShadow: t.softShadow }}>
             {state.kind === "done" ? (
-              <div role="status" style={{ display: "grid", gap: 10 }}>
+              <div role="status" className="gc-confirmed" style={{ display: "grid", gap: 10 }}>
+                <span style={{ width: 44, height: 44, borderRadius: 999, display: "grid", placeItems: "center", background: t.greenSoft }}><Check color={t.green} /></span>
                 <div style={{ fontSize: 22, fontWeight: 600 }}>Request sent</div>
                 <p style={{ margin: 0, color: t.text2 }}>{state.line}</p>
               </div>
             ) : (
-              <form onSubmit={send} style={{ display: "grid", gap: 16 }}>
-                <label style={field}>Your name<input style={input} required maxLength={120} autoComplete="name" value={form.name} onChange={set("name")} /></label>
-                <label style={field}>Work email<input style={input} required type="email" maxLength={254} autoComplete="email" value={form.email} onChange={set("email")} /></label>
-                <label style={field}>Organization<input style={input} required maxLength={160} autoComplete="organization" value={form.organization} onChange={set("organization")} /></label>
+              <form onSubmit={send} noValidate style={{ display: "grid", gap: 16 }}>
+                <div style={field}><label style={field}>Your name<input {...checked("name")} required maxLength={120} autoComplete="name" value={form.name} onChange={set("name")} /></label>{said("name")}</div>
+                <div style={field}><label style={field}>Work email<input {...checked("email")} required type="email" inputMode="email" maxLength={254} autoComplete="email" value={form.email} onChange={set("email")} /></label>{said("email")}</div>
+                <div style={field}><label style={field}>Organization<input {...checked("organization")} required maxLength={160} autoComplete="organization" value={form.organization} onChange={set("organization")} /></label>{said("organization")}</div>
                 <div style={{ display: "grid", gap: 20, gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))" }}>
-                  <label style={field}>People in your organization
-                    <Select required value={form.size} onChange={set("size")}>
+                  <div style={field}><label style={field}>People in your organization
+                    <Select required value={form.size} onChange={set("size")} more={checked("size")}>
                       <option value="" disabled>Choose…</option>
                       {SIZES.map(([k, label]) => <option key={k} value={k}>{label}</option>)}
-                    </Select>
-                  </label>
+                    </Select></label>{said("size")}</div>
                   <label style={field}>Plan
                     <Select value={form.plan || "none"} onChange={(e) => setForm((f) => ({ ...f, plan: e.target.value === "none" ? "" : e.target.value }))}>
                       {PLANS.map(([k, label]) => <option key={k || "none"} value={k || "none"}>{label}</option>)}

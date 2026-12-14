@@ -27,6 +27,10 @@ const FAQ = [
 
 const CARDS_CSS = ".av-plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}@media (max-width:1100px){.av-plans{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:620px){.av-plans{grid-template-columns:minmax(0,1fr)}}";
 
+/** A plan shows its first few features; the rest open in place, so four plans can be compared at a glance. */
+const FIRST = 5;
+const line = (a: string) => <li key={a} style={{ display: "flex", gap: 8 }}><Check />{a}</li>;
+
 export default function Pricing() {
   return (
     <SiteLayout>
@@ -49,8 +53,14 @@ export default function Pricing() {
                   </div>
                   <div style={{ marginTop: 22, fontSize: 14, fontWeight: 600 }}>{p.lead}</div>
                   <ul style={{ listStyle: "none", padding: 0, margin: "10px 0 0", display: "grid", gap: 8, fontSize: 14, color: t.text2 }}>
-                    {p.adds.map((a) => <li key={a} style={{ display: "flex", gap: 8 }}><Check />{a}</li>)}
+                    {p.adds.slice(0, FIRST).map(line)}
                   </ul>
+                  {p.adds.length > FIRST && (
+                    <details className="gc-more">
+                      <summary><span className="gc-all">All {p.adds.length} features</span><span className="gc-less">Fewer</span></summary>
+                      <ul style={{ listStyle: "none", padding: 0, margin: "0 0 4px", display: "grid", gap: 8, fontSize: 14, color: t.text2 }}>{p.adds.slice(FIRST).map(line)}</ul>
+                    </details>
+                  )}
                   <div style={{ marginTop: "auto", paddingTop: 20, fontSize: 13, color: t.text3 }}>Support: {p.support}</div>
                 </div>
               );

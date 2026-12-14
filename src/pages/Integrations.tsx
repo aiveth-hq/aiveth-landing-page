@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import SEOHead from "@/components/SEOHead";
 import { GLYPH, GROUPS, STANDARDS, haystack, type Group, type Integration } from "@/lib/integrations";
 import { DOCS, salesPage } from "@/lib/links";
+import { search } from "@/lib/search";
 import { SEO_INTEGRATIONS } from "@/lib/seo";
 import SiteLayout from "@/site/SiteLayout";
 import { mono, t } from "@/site/theme";
@@ -112,10 +113,11 @@ export default function Integrations() {
   };
 
   const words = query.trim().toLowerCase();
-  const shown = useMemo(() => GROUPS
-    .filter((g) => chosen === ALL || g.id === chosen)
-    .map((g) => ({ group: g, items: words ? g.items.filter((i) => haystack(g, i).includes(words)) : g.items }))
-    .filter((s) => s.items.length > 0), [chosen, words]);
+  const shown = useMemo(() => {
+    const open = GROUPS.filter((g) => chosen === ALL || g.id === chosen);
+    const hits = new Set(search(open.flatMap((g) => g.items.map((i) => ({ g, i }))), words, ({ g, i }) => [haystack(g, i)]).map(({ i }) => i));
+    return open.map((g) => ({ group: g, items: g.items.filter((i) => hits.has(i)) })).filter((s) => s.items.length > 0);
+  }, [chosen, words]);
   const count = shown.reduce((n, s) => n + s.items.length, 0);
 
   return (

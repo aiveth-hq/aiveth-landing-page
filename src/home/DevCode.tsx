@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SwapIcon } from "@/site/SwapIcon";
 import { mono, t } from "@/site/theme";
 
 /* The developer section's code: the SDKs' own first steps, as the docs show them
@@ -64,12 +65,12 @@ export default function DevCode() {
           ))}
         </div>
         <span style={{ marginLeft: "auto", fontFamily: mono, fontSize: 12, color: t.codeDim }}>{s.file}</span>
-        <button type="button" onClick={copy} aria-live="polite"
-          style={{ marginLeft: 8, border: "1px solid rgba(255,255,255,.14)", borderRadius: 999, padding: "5px 12px", fontSize: 12.5, background: "transparent", color: "#FFFFFF" }}>
-          {copied ? "Copied" : "Copy"}
+        <button type="button" onClick={copy} aria-live="polite" className={copied ? "gc-confirmed" : undefined}
+          style={{ display: "inline-flex", alignItems: "center", gap: 6, minHeight: 32, marginLeft: 8, border: "1px solid rgba(255,255,255,.14)", borderRadius: 999, padding: "5px 12px", fontSize: 12.5, background: "transparent", color: "#FFFFFF" }}>
+          <SwapIcon on={copied} size={14} from={<path d="M9 9h11v11H9zM5 15H4V4h11v1" />} to={<path d="M20 6 9 17l-5-5" />} /> {copied ? "Copied" : "Copy"}
         </button>
       </div>
-      <pre style={{ margin: 0, padding: "18px 20px 22px", fontFamily: mono, fontSize: 13, lineHeight: 1.75, overflowX: "auto" }}>
+      <pre tabIndex={0} role="region" aria-label={`${s.label} code`} style={{ margin: 0, padding: "18px 20px 22px", fontFamily: mono, fontSize: 13, lineHeight: 1.75, overflowX: "auto" }}>
         <code>{s.code}</code>
       </pre>
     </div>

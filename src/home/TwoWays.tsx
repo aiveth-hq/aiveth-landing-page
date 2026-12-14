@@ -42,7 +42,7 @@ export default function TwoWays({ id = "two-ways" }: { id?: string }) {
             <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: ".08em", color: t.members }}>02 · ACTION TRUST ON ITS OWN · EARLY ACCESS</span>
             <h3 style={{ margin: 0, fontSize: 22, fontWeight: 600, letterSpacing: "-0.015em" }}>Plug in. Plug out.</h3>
             {list(ALONE)}
-            <pre aria-label="Example: one check before a risky action" style={{ margin: 0, padding: 16, borderRadius: 16, background: t.code, color: t.codeText, fontFamily: mono, fontSize: 12.5, lineHeight: 1.6, overflowX: "auto" }}>{CODE}</pre>
+            <pre tabIndex={0} role="region" aria-label="Example: one check before a risky action" style={{ margin: 0, padding: 16, borderRadius: 16, background: t.code, color: t.codeText, fontFamily: mono, fontSize: 12.5, lineHeight: 1.6, overflowX: "auto" }}>{CODE}</pre>
             <div style={{ marginTop: "auto", paddingTop: 8 }}><Button href={EARLY_ACCESS} kind="quiet">Request early access</Button></div>
           </div>
         </div>

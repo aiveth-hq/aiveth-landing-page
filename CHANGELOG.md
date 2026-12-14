@@ -5,6 +5,9 @@ All notable changes to aiveth-landing-page. Format: [Keep a Changelog](https://k
 ## [Unreleased]
 
 ### Changed
+- 2026-12-14 — Easier to use: Talk to sales says what is wrong next to its field when it is left, and guesses the organization from a work
+  address; pricing shows five features a plan and opens the rest in place; the integrations search forgives slips of the finger; light and
+  dark change through a growing circle; questions open smoothly; copy and menu icons change in place. All still for reduced motion.
 - 2026-12-12 — Action Trust shown on SaaS and AI-agent actions first, payments as one example (founder:
   first customers are SaaS and AI-agent apps, then fintech). The hero's live check names the action each
   time and gains "An AI agent"; the spotlight, before / after, three steps and code sample use a data

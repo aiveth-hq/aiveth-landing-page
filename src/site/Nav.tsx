@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { reveal } from "@/theme/reveal";
 import { useTheme } from "@/theme/ThemeProvider";
 import { CONSOLE, DOCS, SIGN_UP } from "@/lib/links";
 import Logo from "./Logo";
+import { SwapIcon } from "./SwapIcon";
 import { t } from "./theme";
 
 const LINKS: { label: string; to: string; isNew?: boolean }[] = [
@@ -20,7 +22,7 @@ const LAYOUT_CSS = ".av-nav-narrow{display:none}@media (max-width:1099px){.av-na
 
 function ThemeButton({ dark, toggle }: { dark: boolean; toggle: () => void }) {
   return (
-    <button type="button" onClick={toggle} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} style={{ width: 40, height: 40, flex: "none", borderRadius: 999, border: `1px solid ${t.border}`, background: t.surface, color: t.text, display: "flex", alignItems: "center", justifyContent: "center" }}>
+    <button type="button" onClick={(e) => reveal(e.currentTarget, toggle)} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} title={dark ? "Light theme" : "Dark theme"} style={{ width: 40, height: 40, flex: "none", borderRadius: 999, border: `1px solid ${t.border}`, background: t.surface, color: t.text, display: "flex", alignItems: "center", justifyContent: "center" }}>
       <svg className="only-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
         <circle cx="12" cy="12" r="4" />
         <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
@@ -68,9 +70,7 @@ export default function Nav() {
           <a href={SIGN_UP} style={{ display: "inline-flex", alignItems: "center", minHeight: 40, padding: "0 14px", borderRadius: 999, background: t.btnBg, color: t.btnText, fontSize: 14, fontWeight: 500, whiteSpace: "nowrap" }}>Start free</a>
           <ThemeButton dark={dark} toggle={toggle} />
           <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="av-nav-panel" aria-label={open ? "Close menu" : "Open menu"} style={{ width: 40, height: 40, borderRadius: 999, border: `1px solid ${t.border}`, background: t.surface, color: t.text, display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
-              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-            </svg>
+            <SwapIcon on={open} from={<path d="M4 7h16M4 12h16M4 17h16" />} to={<path d="M6 6l12 12M18 6L6 18" />} />
           </button>
         </div>
       </div>
